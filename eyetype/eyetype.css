@@ -41,7 +41,57 @@ a:hover { color: #fff; }
 .top nav a { margin-left: 1.25rem; }
 
 .hero { text-align: center; padding: 3.5rem 0 2.5rem; }
-.hero img { width: 112px; height: 112px; border-radius: 24px; background: #fff; }
+.hero-art { position: relative; display: inline-block; }
+.hero-art > img { width: 112px; height: 112px; border-radius: 24px; background: #fff; display: block; }
+.pip {
+    position: absolute;
+    right: -58px;
+    bottom: -18px;
+    width: 76px;
+    height: 76px;
+    background: #ebf7fc;
+    border-radius: 50%;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Pip bobs, blinks, looks around and sways its sprout, like the in-app cursor. */
+.pip-bob { animation: pip-bob 2.6s ease-in-out infinite; }
+.pip-eyes { animation: pip-blink 4.2s infinite; transform-box: view-box; transform-origin: 60px 67px; }
+.pip-look { animation: pip-look 6s ease-in-out infinite; }
+.pip-sprout { animation: pip-sway 3s ease-in-out infinite; transform-box: view-box; transform-origin: 60px 40px; }
+@keyframes pip-bob { 50% { transform: translateY(-4px); } }
+@keyframes pip-blink { 0%, 93%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes pip-look {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(3px, 0); }
+    50% { transform: translate(-3px, 1px); }
+    75% { transform: translate(0, -2px); }
+}
+@keyframes pip-sway { 50% { transform: rotate(8deg); } }
+
+.cursors {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin: 1rem 0 0.5rem;
+}
+.cursors figure { margin: 0; text-align: center; }
+.cursors img {
+    width: 100%;
+    max-width: 96px;
+    aspect-ratio: 1;
+    background: #ebf7fc;
+    border-radius: 18px;
+    animation: pip-bob 2.6s ease-in-out infinite;
+}
+.cursors figure:nth-child(3n + 2) img { animation-delay: -0.9s; }
+.cursors figure:nth-child(3n) img { animation-delay: -1.7s; }
+.cursors figcaption { font-size: 0.85rem; font-weight: 400; margin-top: 0.2rem; }
+@media (max-width: 480px) { .cursors { grid-template-columns: repeat(3, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .pip-bob, .pip-eyes, .pip-look, .pip-sprout, .cursors img { animation: none; }
+}
 .hero h1 {
     font-weight: 100;
     font-size: clamp(2.6rem, 8vw, 4.2rem);

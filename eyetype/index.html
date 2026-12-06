@@ -29,7 +29,28 @@
 		</header>
 
 		<div class="hero">
-			<img src="icon.png" alt="EyeType app icon">
+			<div class="hero-art">
+				<img src="icon.png" alt="EyeType app icon">
+				<svg class="pip" viewBox="0 0 120 120" role="img" aria-label="Pip, EyeType’s cursor character, bobbing and blinking">
+					<g class="pip-bob">
+						<g class="pip-sprout">
+							<line x1="60" y1="40" x2="60" y2="25" stroke="#34c759" stroke-width="3.5" stroke-linecap="round"/>
+							<ellipse cx="51" cy="23" rx="8" ry="4.5" fill="#34c759" transform="rotate(-25 51 23)"/>
+							<ellipse cx="69" cy="23" rx="8" ry="4.5" fill="#34c759" transform="rotate(25 69 23)"/>
+						</g>
+						<ellipse cx="60" cy="72" rx="36" ry="36" fill="rgba(31,61,84,0.55)" stroke="rgba(31,61,84,0.95)" stroke-width="3.6"/>
+						<g class="pip-eyes">
+							<circle cx="47" cy="67" r="9.7" fill="#fff"/>
+							<circle cx="73" cy="67" r="9.7" fill="#fff"/>
+							<g class="pip-look" fill="#12171f">
+								<circle cx="48" cy="67" r="5.3"/>
+								<circle cx="74" cy="67" r="5.3"/>
+							</g>
+						</g>
+						<path d="M 54 81 Q 60 86 66 81" fill="none" stroke="#12171f" stroke-width="3" stroke-linecap="round"/>
+					</g>
+				</svg>
+			</div>
 			<h1>EyeType</h1>
 			<p class="tagline">A game for your eyes</p>
 			<span class="status">iPhone · TestFlight beta coming soon</span>
@@ -46,11 +67,28 @@
 			<h2>A word game played with the camera already in your iPhone.</h2>
 			<p>EyeType uses the front TrueDepth camera and Apple&rsquo;s ARKit face tracking to estimate a gaze cursor, entirely on the device.</p>
 			<ul>
-				<li><strong>Calibrate with a guided trace.</strong> Follow a light across and down the screen to set up your cursor.</li>
+				<li><strong>Calibrate with a glowing guide.</strong> Follow a firefly-bright light as it weaves across and down the screen.</li>
 				<li><strong>Spell with your gaze.</strong> Complete prompted words, earn points and climb word-length tiers.</li>
-				<li><strong>Tune the feel.</strong> Try cursor presets and adjust dwell time and reach.</li>
+				<li><strong>Pick a favorite cursor.</strong> Twelve characters, each with its own feel, reach and dwell time. They follow your gaze and blink when you blink.</li>
+				<li><strong>Edit hands-free.</strong> Wink to delete or add a space, close your eyes for five seconds to copy, and raise your eyebrows to clear.</li>
 				<li><strong>See how it went.</strong> Review on-device summaries of your practice and tracking conditions.</li>
 			</ul>
+
+			<h3>Meet the cursors</h3>
+			<div class="cursors">
+				<figure><img src="characters/pip.png" alt="Pip, a navy blob with a sprout"><figcaption>Pip</figcaption></figure>
+				<figure><img src="characters/mochi.png" alt="Mochi, a soft blue blob with rosy cheeks"><figcaption>Mochi</figcaption></figure>
+				<figure><img src="characters/zip.png" alt="Zip, an orange blob with an antenna"><figcaption>Zip</figcaption></figure>
+				<figure><img src="characters/pebble.png" alt="Pebble, a flat slate-blue blob"><figcaption>Pebble</figcaption></figure>
+				<figure><img src="characters/wisp.png" alt="Wisp, a purple blob with rosy cheeks"><figcaption>Wisp</figcaption></figure>
+				<figure><img src="characters/jitters.png" alt="Jitters, a grey blob with an antenna"><figcaption>Jitters</figcaption></figure>
+				<figure><img src="characters/luna.png" alt="Luna, a violet blob with rosy cheeks"><figcaption>Luna</figcaption></figure>
+				<figure><img src="characters/blip.png" alt="Blip, a rust-colored blob with pointed ears"><figcaption>Blip</figcaption></figure>
+				<figure><img src="characters/dash.png" alt="Dash, a teal blob with an antenna"><figcaption>Dash</figcaption></figure>
+				<figure><img src="characters/stretch.png" alt="Stretch, a tall blue blob with pointed ears"><figcaption>Stretch</figcaption></figure>
+				<figure><img src="characters/nugget.png" alt="Nugget, a round brown blob with a sprout"><figcaption>Nugget</figcaption></figure>
+				<figure><img src="characters/boing.png" alt="Boing, a pink blob with an antenna"><figcaption>Boing</figcaption></figure>
+			</div>
 		</section>
 
 		<section>
