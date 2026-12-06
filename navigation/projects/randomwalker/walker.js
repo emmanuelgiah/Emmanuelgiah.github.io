@@ -184,15 +184,15 @@ function setup() {
 	cnv.parent('game-container');
 	colorMode(HSB, 360, 255, 255, 255);
 	
-	// Start with one walker - use orange/blue hues
-	walkers.push(new Walker(width / 2, height / 2, random(15, 35)));
+	// Start with one walker - fern/moss hues
+	walkers.push(new Walker(width / 2, height / 2, random(95, 140)));
 	
 	updateWalkerCount(walkers.length);
 }
 
 function draw() {
-	// Trailing effect
-	fill(0, 0, 0, 30);
+	// Trailing effect - deep forest floor
+	fill(150, 190, 22, 30);
 	noStroke();
 	rect(0, 0, width, height);
 	
@@ -238,15 +238,15 @@ function draw() {
 }
 
 function mousePressed() {
-	// Spawn walker at mouse position - orange/blue hues
-	const newHue = (15 + (hueOffset % 40)) % 360;
+	// Spawn walker at mouse position - fern to glacier hues
+	const newHue = (95 + (hueOffset % 90)) % 360;
 	walkers.push(new Walker(mouseX, mouseY, newHue));
 }
 
 function changeMode(newMode) {
 	mode = newMode;
 	
-	const buttons = document.querySelectorAll('.control-btn');
+	const buttons = document.querySelectorAll('.frost-btn');
 	buttons.forEach(btn => btn.classList.remove('active'));
 	
 	if (newMode === 'standard') buttons[0].classList.add('active');
@@ -256,7 +256,7 @@ function changeMode(newMode) {
 
 function toggleWrap() {
 	wrapMode = !wrapMode;
-	const btn = document.querySelectorAll('.control-btn')[3];
+	const btn = document.querySelectorAll('.frost-btn')[3];
 	if (wrapMode) {
 		btn.classList.add('active');
 	} else {
@@ -265,7 +265,7 @@ function toggleWrap() {
 }
 
 function addWalker() {
-	const newHue = (15 + (hueOffset % 40)) % 360;
+	const newHue = (95 + (hueOffset % 90)) % 360;
 	walkers.push(new Walker(random(width), random(height), newHue));
 }
 
@@ -276,9 +276,9 @@ function resetAll() {
 	totalDistance = 0;
 	hueOffset = 0;
 	
-	background(0);
+	background(150, 190, 22);
 	
-	walkers.push(new Walker(width / 2, height / 2, random(15, 35)));
+	walkers.push(new Walker(width / 2, height / 2, random(95, 140)));
 	updateSteps(0);
 	updateDistance(0);
 }
@@ -288,5 +288,5 @@ function windowResized() {
 }
 
 window.addEventListener('load', () => {
-	document.querySelectorAll('.control-btn')[0].classList.add('active');
+	document.querySelectorAll('.frost-btn')[0].classList.add('active');
 });

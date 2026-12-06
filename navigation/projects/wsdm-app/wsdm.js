@@ -10,8 +10,8 @@ let isFirstLoad = true; // No longer needed but keeping for potential future use
 // Initialize app
 async function init() {
 	try {
-		// Set initial blue background
-		setBackgroundColor(10, 50, 75);
+		// Start with a cool morning-fog tint over the forest
+		setBackgroundColor(20, 60, 70);
 		
 		await fetchQuotes();
 		displayRandomQuote();
@@ -29,19 +29,17 @@ async function init() {
 	}
 }
 
-// Generate muted random background color (brightened by 25% + expanded by 3%)
+// Generate a muted forest-light tint: dawn amber, canopy green, glacier teal
 function generateMutedColor() {
-	const r = Math.floor(Math.random() * 45) + 20;  // 20-65 (was 20-60)
-	const g = Math.floor(Math.random() * 35) + 15;  // 15-50 (was 15-45)
-	const b = Math.floor(Math.random() * 55) + 30;  // 30-85 (was 30-80)
+	const r = Math.floor(Math.random() * 60) + 10;  // 10-70
+	const g = Math.floor(Math.random() * 50) + 40;  // 40-90
+	const b = Math.floor(Math.random() * 60) + 20;  // 20-80
 	return { r, g, b };
 }
 
-// Set background color with smooth transition
+// Wash the forest backdrop in a translucent tint (body::after fades it over 4s)
 function setBackgroundColor(r, g, b) {
-	// 4-second transition for smooth, visible color changes
-	document.body.style.transition = 'background-color 4s ease-in-out';
-	document.body.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+	document.body.style.setProperty('--tint', `rgba(${r}, ${g}, ${b}, 0.35)`);
 }
 
 // Fetch quotes from both APIs and combine

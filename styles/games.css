@@ -1,78 +1,197 @@
 /* ===================================
-   GAME CANVAS STYLES
+   GAME & SIMULATION SHELL
+   Misty forest backdrop, canvases set
+   behind a pane of frosted glass.
    =================================== */
 
-.game-container {
+body.game-page {
+    --forest-image: url(../navigation/assets/forest-mist.jpg);
+    height: 100vh;
+    padding: 5rem 3rem 3rem;
+}
+
+#game-container {
+    width: 100%;
+    height: 100%;
     display: flex;
-    justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    padding: 1rem;
+    justify-content: center;
 }
 
-/* Pong Game */
-.pong-game body {
-    background-color: #256;
+/* The canvas sits in a frost frame: a glass bezel around the playfield */
+.game-page #game-container canvas,
+.frost-frame {
+    border-radius: 18px;
+    border: 1px solid var(--frost-edge);
+    box-shadow:
+        0 0 0 10px rgba(255, 255, 255, 0.08),
+        0 0 0 11px rgba(255, 255, 255, 0.22),
+        var(--frost-shadow),
+        0 0 80px -10px rgba(168, 230, 161, 0.25);
+    animation: frost-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-/* Invaders Game */
-.invaders-game body {
-    background: linear-gradient(to bottom right, rgb(200, 25, 10), rgb(10, 50, 100));
+/* Full-bleed sims (rendered inside the Simulations iframe) */
+body.sim-page {
+    height: 100vh;
+    padding: 0;
 }
 
-/* Circular Motion */
-.circular-motion body {
-    background: rgb(105, 105, 105);
+body.sim-page::before,
+body.sim-page::after {
+    display: none;
 }
-
-/* Random Walker */
-.walker-game body {
-    background: #000;
-}
-
-.walker-controls {
-    opacity: 0.1;
-    transition: opacity 1s ease;
-    position: fixed;
-    bottom: 5%;
-    right: 1%;
-}
-
-.walker-controls:hover {
-    opacity: 0.3;
-    cursor: pointer;
-}
-
-/* ===================================
-   CANVAS RESPONSIVE
-   =================================== */
 
 canvas {
     display: block;
     max-width: 100%;
-    height: auto;
 }
 
 /* ===================================
-   GAME UI ELEMENTS
+   HUD
    =================================== */
 
-.game-score {
+.game-title {
     position: fixed;
-    top: 20px;
-    right: 20px;
-    color: white;
-    font-size: 1.5rem;
-    font-family: 'Heebo', monospace;
-    z-index: 100;
+    top: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 1.6rem;
+    letter-spacing: 0.3em;
+    color: var(--text-white);
+    text-shadow: var(--text-shadow);
+}
+
+.game-ui {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.5rem;
+    z-index: 10;
+    display: flex;
+    gap: 0.5rem;
+    font-family: var(--font-primary);
+}
+
+.game-ui-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--frost-edge);
+    background: rgba(255, 255, 255, 0.12);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    box-shadow: 0 10px 30px -12px rgba(3, 18, 10, 0.6);
+}
+
+.game-ui-value {
+    font-size: 1.05rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: var(--text-white);
 }
 
 .game-instructions {
     position: fixed;
-    bottom: 20px;
+    bottom: 1.25rem;
     left: 50%;
     transform: translateX(-50%);
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 0.9rem;
+    z-index: 10;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
     text-align: center;
+    white-space: nowrap;
+}
+
+.help-footer {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 10;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: var(--text-soft);
+    font-family: var(--font-primary);
+    font-weight: 300;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+}
+
+.help-footer kbd {
+    font-family: inherit;
+    padding: 0 0.4rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--text-white);
+}
+
+/* Centered in-game message (game over, level complete) */
+.game-message {
+    /* Centered with margin:auto, since the frost-in animation owns transform */
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
+    max-width: calc(100% - 2rem);
+    z-index: 100;
+    text-align: center;
+    display: none;
+}
+
+.game-message.show {
+    display: block;
+}
+
+/* Bottom control rail (Random Walker) */
+.controls {
+    position: fixed;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    width: max-content;
+    max-width: calc(100% - 2rem);
+}
+
+.controls .frost-btn {
+    margin: 0;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.7rem;
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+}
+
+@media (max-width: 768px) {
+    body.game-page {
+        padding: 5rem 1rem 2rem;
+    }
+
+    .game-ui {
+        top: 4.25rem;
+        right: 1rem;
+    }
+
+    .game-instructions {
+        display: none;
+    }
 }

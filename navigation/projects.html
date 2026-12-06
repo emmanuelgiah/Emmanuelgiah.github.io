@@ -4,117 +4,72 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="author" content="Emmanuel Giah">
+	<meta name="theme-color" content="#0c2418">
 	<link rel="icon" href="../navigation/assets/logo.svg">
 	<title>Projects - Emmanuel Giah</title>
-	
+
 	<!-- Fonts -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@100;200;300;400&display=swap" rel="stylesheet">
-	
+	<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Heebo:wght@100;200;300;400&display=swap" rel="stylesheet">
+
 	<!-- Styles -->
 	<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
 	<link rel="stylesheet" href="../styles/main.css">
-	
-	<style>
-		body {
-			overflow: hidden;
-		}
-		
-		.page-container {
-			height: 100vh;
-			display: flex;
-			flex-direction: column;
-			padding: 0;
-		}
-		
-		.back-nav {
-			position: absolute;
-			top: 1rem;
-			left: 1rem;
-			z-index: 10;
-		}
-		
-		.hero-card {
-			height: 75vh;
-			display: flex;
-			flex-direction: column;
-		}
-		
-		.hero-nav {
-			padding-top: 3rem;
-			padding-bottom: 2rem;
-		}
-		
-		.hero-content {
-			flex: 1;
-			display: flex;
-			flex-direction: column;
-			justify-content: center;
-			align-items: center;
-			padding-bottom: 5rem;
-		}
-		
-		.hero-title {
-			font-weight: 100;
-			letter-spacing: 0.05em;
-		}
-		
-		.hero-subtitle {
-			font-weight: 300;
-			font-style: italic;
-		}
-		
-		@media (max-width: 640px) {
-			.hero-card {
-				height: 100vh;
-				border-radius: 0;
-			}
-			
-			.page-container {
-				padding: 0;
-			}
-		}
-	</style>
 </head>
-<body>
-	<div class="page-container">
-		<nav class="back-nav banner-text">
-			<a href="../index.html">&lt;&nbsp;Home</a>
-		</nav>
-		
-		<main class="flex items-center justify-center flex-1 p-0 sm:p-8">
-			<section class="hero-card w-full sm:w-11/12 max-w-7xl mainContain rounded-none sm:rounded-sm">
-				<nav class="hero-nav text-center">
-					<h4 class="text-base sm:text-2xl tracking-widest">
-						<a href="/eyetype/" class="mx-2 sm:mx-4">
-							· EyeType ·
-						</a>
-						<a href="./projects/invaders/invaders.html" class="mx-2 sm:mx-4">
-							· Invaders ·
-						</a>
-						<a href="./projects/Pong-Game/pong.html" class="mx-2 sm:mx-4">
-							· Pong ·
-						</a>
-						<a href="./projects/simulations/simulations.html" class="mx-2 sm:mx-4">
-							· Simulations ·
-						</a>
-						<a href="./projects/wsdm-app/index.html" class="mx-2 sm:mx-4">
-							· WSDM ·
-						</a>
-					</h4>
+<body class="page-scroll">
+	<nav class="banner-text">
+		<a href="../index.html">&larr;&nbsp;Home</a>
+	</nav>
+
+	<main class="flex items-center justify-center min-h-screen p-4 pt-20 sm:p-10">
+		<section class="hero-card frost mainContain w-full max-w-6xl">
+			<div class="hero-content">
+				<p class="eyebrow mb-4">Selected Work</p>
+				<h1 class="hero-title text-5xl sm:text-7xl">
+					Projects
+				</h1>
+				<div class="divider" aria-hidden="true">❄</div>
+				<h2 class="hero-subtitle mb-10">
+					Interactive Media
+				</h2>
+
+				<nav class="tile-grid" aria-label="Projects">
+					<a href="/eyetype/" class="tile frost" style="--i: 0">
+						<span class="tile-index">01</span>
+						<span class="tile-name">EyeType</span>
+						<span class="tile-desc">Spell words with your gaze on iPhone</span>
+						<span class="tile-arrow">Open &rarr;</span>
+					</a>
+					<a href="./projects/invaders/invaders.html" class="tile frost" style="--i: 1">
+						<span class="tile-index">02</span>
+						<span class="tile-name">Invaders</span>
+						<span class="tile-desc">Arcade shooter built with p5.js</span>
+						<span class="tile-arrow">Play &rarr;</span>
+					</a>
+					<a href="./projects/Pong-Game/pong.html" class="tile frost" style="--i: 2">
+						<span class="tile-index">03</span>
+						<span class="tile-name">Pong</span>
+						<span class="tile-desc">A glowing take on the classic duel</span>
+						<span class="tile-arrow">Play &rarr;</span>
+					</a>
+					<a href="./projects/simulations/simulations.html" class="tile frost" style="--i: 3">
+						<span class="tile-index">04</span>
+						<span class="tile-name">Simulations</span>
+						<span class="tile-desc">Parametric, orbital and random-walk studies</span>
+						<span class="tile-arrow">Explore &rarr;</span>
+					</a>
+					<a href="./projects/wsdm-app/index.html" class="tile frost" style="--i: 4">
+						<span class="tile-index">05</span>
+						<span class="tile-name">WSDM</span>
+						<span class="tile-desc">A slow stream of quotes to think on</span>
+						<span class="tile-arrow">Read &rarr;</span>
+					</a>
 				</nav>
-				
-				<div class="hero-content">
-					<h1 class="hero-title text-3xl sm:text-6xl lg:text-7xl mb-6 sm:mb-8">
-						Projects
-					</h1>
-					<h2 class="hero-subtitle text-lg sm:text-2xl lg:text-3xl opacity-80">
-						Interactive Media
-					</h2>
-				</div>
-			</section>
-		</main>
-	</div>
+			</div>
+		</section>
+	</main>
+
+	<script src="../scripts/forest.js"></script>
 </body>
 </html>

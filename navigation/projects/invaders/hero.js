@@ -2,7 +2,7 @@
 class Hero {
 	constructor() {
 		this.size = 30;
-		this.color = { r: 25, g: 150, b: 255 };
+		this.color = { r: 200, g: 240, b: 255 };
 		
 		// Position
 		this.x2 = windowWidth / 2 - this.size;

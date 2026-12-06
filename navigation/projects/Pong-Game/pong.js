@@ -1,4 +1,4 @@
-// Pong Game - Vaporwave Aesthetic
+// Pong Game - Frost & Forest
 const PADDLE_WIDTH = 12;
 const PADDLE_HEIGHT = 120;
 const BALL_SIZE = 16;
@@ -13,11 +13,11 @@ let ballVelY = BALL_SPEED;
 let userScore = 0;
 let aiScore = 0;
 
-// Updated gradient colors - darker, moodier palette
-const gradientStart = { r: 80, g: 20, b: 30 };
-const gradientEnd = { r: 20, g: 40, b: 60 };
-const accentColor = { r: 255, g: 100, b: 200 };
-const glowColor = { r: 100, g: 200, b: 255 };
+// Forest floor to glacial night, moss accents and an ice-blue ball
+const gradientStart = { r: 10, g: 34, b: 24 };
+const gradientEnd = { r: 8, g: 24, b: 34 };
+const accentColor = { r: 168, g: 230, b: 161 };
+const glowColor = { r: 200, g: 240, b: 255 };
 
 function setup() {
 	const canvas = createCanvas(windowWidth - 200, windowHeight - 200);

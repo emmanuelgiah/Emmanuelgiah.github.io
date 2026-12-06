@@ -1,14 +1,45 @@
 /* ===================================
-   GLOBAL STYLES
+   FROST & FOREST — DESIGN SYSTEM
+   A living forest backdrop seen through
+   panes of frosted glass.
+   Photo: Lukasz Szmigiel / Unsplash (forest.jpg)
+          Sebastian Unrau / Unsplash (forest-mist.jpg)
    =================================== */
 
 :root {
-    --gradient-start: rgb(95, 25, 10);
-    --gradient-end: rgb(10, 50, 75);
+    /* Forest */
+    --forest-image: url(../navigation/assets/forest.jpg);
+    --forest-deep: #07160f;
+    --forest-night: #0c2418;
+    --moss: #a8e6a1;
+    --fern: #5fbf7a;
+    --canopy: #2f6b46;
+    --sunlight: #f6e7b0;
+
+    /* Frost */
+    --ice: #e6f7ff;
+    --frost-fill: rgba(255, 255, 255, 0.14);
+    --frost-fill-strong: rgba(255, 255, 255, 0.22);
+    --frost-edge: rgba(255, 255, 255, 0.38);
+    --frost-blur: 22px;
+    --frost-radius: 28px;
+    --frost-shadow: 0 40px 90px -30px rgba(3, 18, 10, 0.75);
+
+    /* Text */
     --text-white: rgba(255, 255, 255, 1);
-    --text-muted: rgba(255, 255, 255, 0.5);
-    --transition-smooth: 0.3s ease;
+    --text-soft: rgba(240, 255, 245, 0.82);
+    --text-muted: rgba(230, 250, 238, 0.6);
+    --text-shadow: 0 1px 18px rgba(4, 24, 14, 0.55);
+
+    /* Motion & type */
+    --transition-smooth: 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
     --font-primary: 'Heebo', sans-serif;
+    --font-display: 'Fraunces', 'Heebo', serif;
+
+    /* Set by forest.js / page scripts */
+    --px: 0;
+    --py: 0;
+    --tint: rgba(0, 0, 0, 0);
 }
 
 * {
@@ -17,95 +48,407 @@
 
 html {
     height: 100%;
+    background: var(--forest-deep);
 }
 
 body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background: #000;
+    background: transparent;
+    color: var(--text-white);
     font-family: var(--font-primary);
-    font-weight: 100;
+    font-weight: 300;
     margin: 0;
     padding: 0;
     height: 100vh;
     overflow: hidden;
+    position: relative;
 }
 
 /* ===================================
-   MAIN CONTAINER
+   FOREST BACKDROP
+   =================================== */
+
+/* The photo: slowly breathing, gently parallaxed by the cursor */
+body::before {
+    content: '';
+    position: fixed;
+    inset: -6%;
+    z-index: -3;
+    background: var(--forest-image) center / cover no-repeat, var(--forest-night);
+    transform: translate3d(calc(var(--px) * -14px), calc(var(--py) * -10px), 0) scale(1.04);
+    animation: canopy-breathe 38s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+/* Vignette, sun haze and an optional page tint */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(120% 80% at 70% -10%, rgba(246, 231, 176, 0.22), transparent 55%),
+        radial-gradient(140% 110% at 50% 40%, transparent 45%, rgba(3, 14, 8, 0.72) 100%),
+        linear-gradient(180deg, rgba(6, 22, 14, 0.15), rgba(6, 22, 14, 0.45)),
+        var(--tint);
+    transition: background-color 4s ease-in-out;
+}
+
+@keyframes canopy-breathe {
+    from { scale: 1; }
+    to   { scale: 1.08; }
+}
+
+/* Drifting light motes (injected by forest.js) */
+.motes {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.motes span {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 250, 210, 0.95), rgba(200, 255, 190, 0.35) 45%, transparent 70%);
+    filter: blur(0.4px);
+    opacity: 0;
+    animation:
+        mote-drift var(--d) ease-in-out var(--delay) infinite,
+        mote-glow calc(var(--d) / 3) ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes mote-drift {
+    0%   { transform: translate(0, 0); }
+    50%  { transform: translate(calc(var(--dx) * 0.6), calc(var(--dy) * 0.5)); }
+    100% { transform: translate(var(--dx), var(--dy)); }
+}
+
+@keyframes mote-glow {
+    0%, 20% { opacity: 0; }
+    60%     { opacity: 0.9; }
+    100%    { opacity: 0.15; }
+}
+
+/* ===================================
+   FROST GLASS
+   =================================== */
+
+.frost {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--frost-fill-strong), rgba(255, 255, 255, 0.05) 60%, rgba(230, 247, 255, 0.1));
+    -webkit-backdrop-filter: blur(var(--frost-blur)) saturate(150%) brightness(1.05);
+    backdrop-filter: blur(var(--frost-blur)) saturate(150%) brightness(1.05);
+    border: 1px solid var(--frost-edge);
+    border-radius: var(--frost-radius);
+    box-shadow:
+        var(--frost-shadow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+        inset 0 0 60px rgba(230, 247, 255, 0.06);
+}
+
+/* Frost grain + ice creeping in from the corners */
+.frost::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background:
+        radial-gradient(60% 45% at 0% 0%, rgba(240, 250, 255, 0.28), transparent 70%),
+        radial-gradient(45% 35% at 100% 100%, rgba(240, 250, 255, 0.18), transparent 70%),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.55;
+    mix-blend-mode: soft-light;
+}
+
+/* Specular glint that follows the cursor (forest.js sets --gx / --gy) */
+.frost::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(420px circle at var(--gx, 30%) var(--gy, -10%), rgba(255, 255, 255, 0.2), transparent 60%);
+    transition: opacity var(--transition-smooth);
+}
+
+.frost-thin {
+    --frost-blur: 14px;
+    --frost-radius: 999px;
+    --frost-shadow: 0 10px 30px -12px rgba(3, 18, 10, 0.6);
+}
+
+/* ===================================
+   MAIN CONTAINER (hero cards)
    =================================== */
 
 .mainContain {
-    background: linear-gradient(to bottom right, var(--gradient-start), var(--gradient-end));
-    border-radius: 2px;
     text-align: center;
     letter-spacing: 5px;
-    animation: fadein 1.5s ease-in-out;
+    animation: frost-in 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    text-shadow: var(--text-shadow);
 }
 
 .mainContain h1 {
     color: var(--text-white);
-    margin-top: -8%;
-}
-
-.mainContain h3 {
-    color: var(--text-white);
-    opacity: 0.8;
-    padding-bottom: 18%;
 }
 
 .mainContain a {
     color: var(--text-white);
     text-decoration: none;
-    opacity: 0.6;
-    transition: var(--transition-smooth);
-    border-bottom: 2px solid transparent;
 }
 
-.mainContain a:hover {
-    opacity: 1;
-    text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+.hero-card {
+    min-height: 72vh;
+    display: flex;
+    flex-direction: column;
 }
 
-.navbar {
-    margin-top: 2%;
+.hero-nav {
+    padding: 2.5rem 1.5rem 1rem;
+}
+
+.hero-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1.5rem 5rem;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-optical-sizing: auto;
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+}
+
+.hero-subtitle {
+    font-weight: 300;
+    font-size: clamp(0.8rem, 1.6vw, 1.05rem);
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+}
+
+/* Leaf · flake divider between title and subtitle */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 1.75rem 0;
+    color: var(--moss);
+    font-size: 0.9rem;
+    letter-spacing: 0;
+    opacity: 0.9;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    width: clamp(2.5rem, 8vw, 6rem);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(230, 247, 255, 0.7), transparent);
 }
 
 /* ===================================
-   BANNER NAVIGATION
+   NAVIGATION
    =================================== */
 
+.pill-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.3rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-soft);
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+
+.pill:hover,
+.pill:focus-visible {
+    color: var(--forest-deep);
+    background: rgba(240, 252, 245, 0.85);
+    border-color: rgba(255, 255, 255, 0.9);
+    text-shadow: none;
+    box-shadow: 0 0 0 4px rgba(168, 230, 161, 0.25), 0 10px 30px -8px rgba(168, 230, 161, 0.7);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.pill .leaf {
+    width: 6px;
+    height: 6px;
+    border-radius: 50% 0;
+    background: var(--moss);
+    transform: rotate(45deg);
+    transition: var(--transition-smooth);
+}
+
+.pill:hover .leaf {
+    background: var(--canopy);
+    transform: rotate(225deg) scale(1.3);
+}
+
+/* Back link pinned top-left on inner pages */
 .banner-text {
-    color: var(--text-white);
-    margin-left: 1%;
-    margin-top: 2%;
-    font-size: 1.25rem;
+    position: fixed;
+    top: 1.5rem;
+    left: 1.5rem;
+    z-index: 20;
+    margin: 0;
+    font-size: 0.85rem;
 }
 
 .banner-text a {
-    margin-left: 1%;
-    opacity: 0.5;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--frost-edge);
+    background: rgba(255, 255, 255, 0.12);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
     color: var(--text-white);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
     text-decoration: none;
-    transition: var(--transition-smooth);
     white-space: nowrap;
+    box-shadow: 0 10px 30px -12px rgba(3, 18, 10, 0.6);
+    transition: var(--transition-smooth);
 }
 
-.banner-text a:hover {
-    opacity: 1;
-    text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+.banner-text a:hover,
+.banner-text a:focus-visible {
+    background: rgba(240, 252, 245, 0.85);
+    color: var(--forest-deep);
+    transform: translateX(-3px);
+    outline: none;
+}
+
+/* ===================================
+   PROJECT TILES
+   =================================== */
+
+.tile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    gap: 1rem;
+    width: 100%;
+    max-width: 960px;
+    letter-spacing: normal;
+}
+
+.tile {
+    --frost-radius: 20px;
+    --frost-blur: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    padding: 1.25rem 1.25rem 1.1rem;
+    text-align: left;
+    color: var(--text-white);
+    text-decoration: none;
+    /* A shade darker than the parent pane so light text holds its contrast */
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.16), rgba(6, 30, 18, 0.28));
+    transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-smooth);
+    /* backwards, not both: a held end-state would pin transform and block the hover lift */
+    animation: frost-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 90ms + 300ms);
+}
+
+.tile:hover,
+.tile:focus-visible {
+    transform: translateY(-6px) rotate(-0.4deg);
+    border-color: rgba(255, 255, 255, 0.75);
+    box-shadow: var(--frost-shadow), 0 0 0 4px rgba(168, 230, 161, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    outline: none;
+}
+
+.tile-index {
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    color: #d4f7cf;
+}
+
+.tile-name {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+.tile-desc {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    line-height: 1.45;
+}
+
+.tile-arrow {
+    margin-top: auto;
+    padding-top: 0.6rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    transition: var(--transition-smooth);
+}
+
+.tile:hover .tile-arrow {
+    color: var(--moss);
+    letter-spacing: 0.4em;
 }
 
 /* ===================================
    ABOUT ME PAGE
    =================================== */
 
+.page-scroll {
+    overflow-y: auto;
+    height: auto;
+    min-height: 100vh;
+}
+
 .about-me-container {
-    animation: fadein 1s ease-in-out;
+    animation: frost-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     color: var(--text-white);
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 3rem;
+    padding: clamp(1.75rem, 5vw, 4rem);
+    text-shadow: var(--text-shadow);
 }
 
 .about-me-container-text {
@@ -113,42 +456,148 @@ body {
     min-width: 0;
 }
 
+.eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--moss);
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    line-height: 1.1;
+}
+
+.prose p {
+    color: var(--text-soft);
+    line-height: 1.85;
+    font-size: clamp(1rem, 1.3vw, 1.1rem);
+}
+
 .about-me-container-image {
     display: flex;
-    justify-content: flex-end;
-    align-items: flex-start;
+    justify-content: center;
     flex-shrink: 0;
 }
 
 .right-aligned-image {
-    max-width: 320px;
+    max-width: 300px;
     width: 100%;
     height: auto;
-    border-radius: 4px;
+    border-radius: 22px;
+    border: 1px solid var(--frost-edge);
+    box-shadow: var(--frost-shadow), 0 0 0 8px rgba(255, 255, 255, 0.08);
+    transform: rotate(2deg);
+    transition: var(--transition-smooth);
+}
+
+.right-aligned-image:hover {
+    transform: rotate(0deg) scale(1.02);
 }
 
 /* ===================================
    RESUME PAGE
    =================================== */
 
+.resume-container {
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+    animation: frost-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
 .resume-container img {
-    animation: fadein 1s ease-in-out;
+    display: block;
     max-width: 100%;
     height: auto;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px -20px rgba(3, 18, 10, 0.7);
 }
 
 /* ===================================
-   PROJECTS PAGE SPECIFIC
+   SHARED MODALS & BUTTONS (games, sims)
    =================================== */
 
-.project-link {
-    display: inline-block;
-    padding: 0.5rem 1rem;
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 16, 10, 0.45);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    z-index: 1000;
+    animation: fadein 0.5s ease both;
+}
+
+.modal-content,
+.game-message {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    max-width: 600px;
+    padding: clamp(2rem, 5vw, 3rem);
+    color: var(--text-white);
+    font-family: var(--font-primary);
+    text-shadow: var(--text-shadow);
+    background: linear-gradient(135deg, var(--frost-fill-strong), rgba(255, 255, 255, 0.06) 60%, rgba(230, 247, 255, 0.12));
+    -webkit-backdrop-filter: blur(var(--frost-blur)) saturate(150%);
+    backdrop-filter: blur(var(--frost-blur)) saturate(150%);
+    border: 1px solid var(--frost-edge);
+    border-radius: var(--frost-radius);
+    box-shadow: var(--frost-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    animation: frost-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.modal-content h2,
+.game-message h2 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 2.1rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 1.25rem;
+}
+
+.modal-content p,
+.game-message p {
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    color: var(--text-soft);
+}
+
+.modal-content button,
+.game-message button,
+.frost-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--frost-edge);
+    color: var(--text-white);
+    padding: 0.7rem 1.8rem;
+    font-size: 0.8rem;
+    font-family: var(--font-primary);
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 999px;
+    margin-top: 1rem;
     transition: var(--transition-smooth);
 }
 
-.project-link:hover {
-    transform: translateY(-2px);
+.modal-content button:hover,
+.game-message button:hover,
+.frost-btn:hover,
+.frost-btn.active {
+    background: rgba(240, 252, 245, 0.88);
+    color: var(--forest-deep);
+    text-shadow: none;
+    box-shadow: 0 0 0 4px rgba(168, 230, 161, 0.25), 0 10px 30px -8px rgba(168, 230, 161, 0.7);
+}
+
+.hidden {
+    display: none !important;
 }
 
 /* ===================================
@@ -156,31 +605,35 @@ body {
    =================================== */
 
 @keyframes fadein {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; }
+    to   { opacity: 1; }
 }
 
 @keyframes fadeslide {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Glass condensing out of the air */
+@keyframes frost-in {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(24px) scale(0.98);
+        filter: blur(10px);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: none;
+        filter: none;
     }
 }
 
 .fade-animation {
-    animation: fadein 2s ease-in-out;
+    animation: fadein 2s ease-in-out both;
 }
 
 .fade-slide-animation {
-    animation: fadeslide 1.5s ease-in-out;
+    animation: fadeslide 1.5s ease-in-out both;
 }
 
 /* ===================================
@@ -197,20 +650,47 @@ body {
 }
 
 /* ===================================
-   RESPONSIVE UTILITIES
+   RESPONSIVE & ACCESSIBILITY
    =================================== */
 
 @media (max-width: 640px) {
-    .mainContain h1 {
-        margin-top: 0;
+    :root {
+        --frost-radius: 22px;
     }
-    
+
+    .hero-content {
+        padding: 1.5rem 1rem 2.5rem;
+    }
+
+    .hero-subtitle {
+        letter-spacing: 0.3em;
+    }
+
     .about-me-container {
-        flex-direction: column;
+        flex-direction: column-reverse;
         gap: 2rem;
     }
-    
+
     .right-aligned-image {
-        max-width: 100%;
+        max-width: 220px;
+    }
+
+    .banner-text {
+        top: 1rem;
+        left: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .motes {
+        display: none;
     }
 }

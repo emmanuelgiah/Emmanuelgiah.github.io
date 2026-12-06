@@ -1,9 +1,10 @@
 let t = 0;
 let x1, x2, y1, y2;
 let inside1, scale1, inside2, scale2;
-let rcolorScale = Math.floor(Math.random() * 25);
-let gcolorScale = Math.floor(Math.random() * 25);
-let bcolorScale = Math.floor(Math.random() * 25);
+// Forest palette: green leads, red stays low so ribbons read as moss and teal
+let rcolorScale = Math.floor(Math.random() * 8) + 2;
+let gcolorScale = Math.floor(Math.random() * 12) + 14;
+let bcolorScale = Math.floor(Math.random() * 14) + 6;
 let r, g, b;
 let speed = 0.25;
 let lineCount = 20;
@@ -96,9 +97,9 @@ function keyPressed() {
 	
 	// R: randomize colors
 	if (key === 'r' || key === 'R') {
-		rcolorScale = Math.floor(Math.random() * 25);
-		gcolorScale = Math.floor(Math.random() * 25);
-		bcolorScale = Math.floor(Math.random() * 25);
+		rcolorScale = Math.floor(Math.random() * 8) + 2;
+		gcolorScale = Math.floor(Math.random() * 12) + 14;
+		bcolorScale = Math.floor(Math.random() * 14) + 6;
 		r = rcolorScale;
 		g = gcolorScale;
 		b = bcolorScale;

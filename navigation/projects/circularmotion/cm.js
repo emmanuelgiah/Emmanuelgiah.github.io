@@ -1,7 +1,8 @@
 let particles;
-let rcolorScale = Math.floor(Math.random() * 20) + 5;  // Reduced from 50+20 to 20+5
-let gcolorScale = Math.floor(Math.random() * 15) + 5;  // Reduced from 30+10 to 15+5
-let bcolorScale = Math.floor(Math.random() * 30) + 10; // Reduced from 80+40 to 30+10
+// Forest-floor palette: green-dominant, never brighter than dusk
+let rcolorScale = Math.floor(Math.random() * 10) + 4;
+let gcolorScale = Math.floor(Math.random() * 18) + 20;
+let bcolorScale = Math.floor(Math.random() * 14) + 12;
 
 let r;
 let g;
@@ -99,9 +100,9 @@ function keyPressed() {
 	
 	// R: randomize colors
 	if (key === 'r' || key === 'R') {
-		rcolorScale = Math.floor(Math.random() * 20) + 5;
-		gcolorScale = Math.floor(Math.random() * 15) + 5;
-		bcolorScale = Math.floor(Math.random() * 30) + 10;
+		rcolorScale = Math.floor(Math.random() * 10) + 4;
+		gcolorScale = Math.floor(Math.random() * 18) + 20;
+		bcolorScale = Math.floor(Math.random() * 14) + 12;
 		r = rcolorScale;
 		g = gcolorScale;
 		b = bcolorScale;

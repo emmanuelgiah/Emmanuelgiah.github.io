@@ -4,54 +4,56 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="author" content="Emmanuel Giah">
+	<meta name="theme-color" content="#0c2418">
 	<link rel="icon" href="../navigation/assets/logo.svg">
 	<title>About Me - Emmanuel Giah</title>
-	
+
 	<!-- Fonts -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@100;200;300;400&display=swap" rel="stylesheet">
-	
+	<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Heebo:wght@100;200;300;400&display=swap" rel="stylesheet">
+
 	<!-- Styles -->
 	<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
 	<link rel="stylesheet" href="../styles/main.css">
 </head>
-<body style="overflow-y: auto;">
-	<div style="min-height: 100vh; display: flex; flex-direction: column;">
-		<nav class="banner-text" style="position: absolute; top: 3rem; left: 3rem; z-index: 10;">
-			<a href="../index.html">&lt;&nbsp;Home</a>
-		</nav>
-		
-		<main class="flex items-center justify-center flex-1 p-4 py-32">
-			<section class="about-me-container w-full px-8 sm:px-20 lg:px-40 flex-col sm:flex-row" style="max-width: 1400px; margin-top: 4rem;">
-				<article class="about-me-container-text mb-8 sm:mb-0 flex-1">
-					<h1 class="text-2xl sm:text-3xl opacity-50 mb-4">
-						<em>Objective</em>
-					</h1>
-					<div class="text-base sm:text-lg leading-relaxed space-y-4">
-						<p>
-							I earned a Bachelor of Science in Computer Science and a Certificate in Information 
-							Assurance from The University of Texas at Dallas, where I developed a strong foundation 
-							in software engineering and security principles.
-						</p>
-						<p>
-							Looking ahead, I'm excited to pursue a Master's degree in Data Science at a leading 
-							graduate program. I'm passionate about leveraging data-driven insights to solve complex 
-							problems and create meaningful impact.
-						</p>
-						<p>
-							My long-term vision is to develop innovative software solutions that advance cloud 
-							computing and healthcare technology. I believe technology has the power to transform 
-							lives, and I'm committed to building systems that make a real difference in the world.
-						</p>
-					</div>
-				</article>
-				
-				<aside class="about-me-container-image flex-shrink-0">
-					<img src="assets/IMG_0880.jpg" alt="Emmanuel Giah" class="right-aligned-image">
-				</aside>
-			</section>
-		</main>
-	</div>
+<body class="page-scroll">
+	<nav class="banner-text">
+		<a href="../index.html">&larr;&nbsp;Home</a>
+	</nav>
+
+	<main class="flex items-center justify-center min-h-screen p-4 pt-20 sm:p-10">
+		<section class="about-me-container frost w-full max-w-6xl">
+			<article class="about-me-container-text">
+				<p class="eyebrow mb-3">About Me</p>
+				<h1 class="section-title mb-6">
+					<em>Objective</em>
+				</h1>
+				<div class="prose space-y-5">
+					<p>
+						I earned a Bachelor of Science in Computer Science and a Certificate in Information
+						Assurance from The University of Texas at Dallas, where I developed a strong foundation
+						in software engineering and security principles.
+					</p>
+					<p>
+						Looking ahead, I'm excited to pursue a Master's degree in Data Science at a leading
+						graduate program. I'm passionate about leveraging data-driven insights to solve complex
+						problems and create meaningful impact.
+					</p>
+					<p>
+						My long-term vision is to develop innovative software solutions that advance cloud
+						computing and healthcare technology. I believe technology has the power to transform
+						lives, and I'm committed to building systems that make a real difference in the world.
+					</p>
+				</div>
+			</article>
+
+			<aside class="about-me-container-image">
+				<img src="assets/IMG_0880.jpg" alt="Emmanuel Giah" class="right-aligned-image">
+			</aside>
+		</section>
+	</main>
+
+	<script src="../scripts/forest.js"></script>
 </body>
 </html>

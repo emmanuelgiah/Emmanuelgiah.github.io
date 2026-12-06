@@ -1,52 +1,45 @@
 /* WSDM App Styles */
 
-.fade-slide-animation {
-	animation: fadeslide 1.5s ease-in-out;
+.wsdm-card {
+	padding: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 6vw, 4.5rem);
+	text-shadow: var(--text-shadow);
 }
 
-.fade-animation {
-	animation: fade 2s ease-in-out;
+.wsdm-card blockquote {
+	font-family: var(--font-display);
+	font-weight: 300;
+	line-height: 1.45;
+	transition: opacity 0.6s ease;
+}
+
+.wsdm-card cite {
+	letter-spacing: 0.3em;
+	text-transform: uppercase;
+	font-size: 0.85rem;
+	color: var(--moss);
+}
+
+.wordmark {
+	font-family: var(--font-display);
+	font-weight: 300;
+	letter-spacing: 0.08em;
+	text-shadow: var(--text-shadow);
 }
 
 .hover-link {
-	opacity: 0.5;
-	transition: all 0.3s ease;
+	color: var(--text-soft);
+	transition: var(--transition-smooth);
 	border-bottom: 1px solid transparent;
 }
 
 .hover-link:hover {
-	opacity: 0.9;
-	border-bottom-color: white;
-}
-
-/* Animations */
-@keyframes fadeslide {
-	from {
-		opacity: 0;
-		transform: translateY(20px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-@keyframes fade {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
+	color: var(--text-white);
+	border-bottom-color: var(--moss);
 }
 
 /* Responsive adjustments */
 @media (max-width: 640px) {
-	blockquote {
+	.wsdm-card blockquote {
 		font-size: 1.25rem;
-	}
-	
-	cite {
-		font-size: 1rem;
 	}
 }

@@ -3,78 +3,54 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#0c2418">
 	<link rel="icon" href="./icon.svg">
 	<title>WSDM - Wisdom</title>
-	
+
 	<!-- Fonts -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@100;200;300;400&display=swap" rel="stylesheet">
-	
+	<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Heebo:wght@100;200;300;400&display=swap" rel="stylesheet">
+
 	<!-- Styles -->
 	<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
 	<link rel="stylesheet" href="../../../styles/main.css">
 	<link rel="stylesheet" href="./styles.css">
-	<style>
-		body {
-			overflow: hidden;
-			height: 100vh;
-		}
-		
-		.back-nav {
-			position: absolute;
-			top: 3rem;
-			left: 3rem;
-			z-index: 10;
-		}
-		
-		@media (max-width: 768px) {
-			.back-nav {
-				top: 2rem;
-				left: 2rem;
-			}
-		}
-		
-		.wsdm-container {
-			height: 100vh;
-			display: flex;
-			flex-direction: column;
-		}
-	</style>
 </head>
 <body class="text-white">
-	<nav class="back-nav banner-text">
-		<a href="../../projects.html">&lt;&nbsp;Projects</a>
+	<nav class="banner-text">
+		<a href="../../projects.html">&larr;&nbsp;Projects</a>
 	</nav>
-	
-	<div style="height: 100vh; display: flex; flex-direction: column; padding: 3rem;">
-		<header class="flex justify-center mt-12 fade-slide-animation">
-			<h1 class="text-5xl sm:text-8xl" style="font-weight: 100;">WSDM.</h1>
+
+	<div class="flex flex-col h-screen p-4 sm:p-12">
+		<header class="flex justify-center mt-16 sm:mt-6 fade-slide-animation">
+			<h1 class="wordmark text-5xl sm:text-8xl">WSDM.</h1>
 		</header>
-		
-		<main class="flex flex-col items-center justify-center flex-1 px-4">
-			<section class="fade-slide-animation max-w-3xl w-full text-center space-y-6">
-				<blockquote id="quotePlaceHolder" class="text-xl sm:text-3xl leading-relaxed"></blockquote>
-				<cite id="authorPlaceHolder" class="text-lg sm:text-xl opacity-80 not-italic block"></cite>
-				<a 
-					id="authorQuery" 
-					href="#" 
-					class="inline-block text-lg hover-link" 
-					target="_blank" 
+
+		<main class="flex flex-col items-center justify-center flex-1">
+			<section class="wsdm-card frost mainContain max-w-3xl w-full text-center space-y-6" style="letter-spacing: normal;">
+				<blockquote id="quotePlaceHolder" class="text-xl sm:text-3xl"></blockquote>
+				<div class="divider justify-center" aria-hidden="true">❄</div>
+				<cite id="authorPlaceHolder" class="not-italic block"></cite>
+				<a
+					id="authorQuery"
+					href="#"
+					class="inline-block pill"
+					target="_blank"
 					rel="noopener noreferrer"
 				>
-					Learn More
+					<span class="leaf"></span>Learn More
 				</a>
 			</section>
 		</main>
-		
-		<footer class="flex justify-center items-center py-8 text-lg fade-animation">
+
+		<footer class="flex justify-center items-center py-6 text-sm tracking-widest fade-animation" style="text-shadow: var(--text-shadow);">
 			<p>
-				Designed by 
-				<a 
-					id="instalink" 
-					href="https://www.linkedin.com/in/emmanuel-giah/" 
-					target="_blank" 
+				Designed by
+				<a
+					id="instalink"
+					href="https://www.linkedin.com/in/emmanuel-giah/"
+					target="_blank"
 					rel="noopener noreferrer"
 					class="hover-link"
 				>
@@ -83,8 +59,9 @@
 			</p>
 		</footer>
 	</div>
-	
+
 	<script src="quote.js"></script>
 	<script src="wsdm.js"></script>
+	<script src="../../../scripts/forest.js"></script>
 </body>
 </html>

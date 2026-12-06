@@ -73,8 +73,9 @@ function particle(x, y, radius) {
 		this.y += yslope*(this.velocity/10);
 	}
 	this.draw = function() {
-		stroke('rgba(' + this.gr + ', ' + 
-			this.gr + ', ' + this.gr + ', 1)');
+		// Frost: grey tinted toward glacier blue
+		stroke('rgba(' + Math.floor(this.gr * 0.82) + ', ' + 
+			Math.floor(this.gr * 0.95) + ', ' + (this.gr + 30) + ', 1)');
 		strokeWeight(this.r);
 		line(this.x, this.y, this.x, this.y)
 	}

@@ -12,7 +12,7 @@ class Bullet {
 	}
 
 	draw() {
-		fill(50, 100, 255);
+		fill(230, 247, 255);
 		noStroke();
 		ellipse(this.x, this.y, this.size, this.size);
 	}
