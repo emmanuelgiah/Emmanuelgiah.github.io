@@ -43,12 +43,13 @@ a:hover { color: #fff; }
 .hero { text-align: center; padding: 3.5rem 0 2.5rem; }
 .hero-art { position: relative; display: inline-block; }
 .hero-art > img { width: 112px; height: 112px; border-radius: 24px; background: #fff; display: block; }
+.meet { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.meet h3 { margin: 0 0 0.25rem; }
+.meet .note { margin: 0; }
 .pip {
-    position: absolute;
-    right: -58px;
-    bottom: -18px;
-    width: 76px;
-    height: 76px;
+    flex: none;
+    width: 88px;
+    height: 88px;
     background: #ebf7fc;
     border-radius: 50%;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
