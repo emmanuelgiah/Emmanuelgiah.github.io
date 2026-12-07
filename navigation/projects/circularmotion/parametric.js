@@ -1,10 +1,10 @@
 let t = 0;
 let x1, x2, y1, y2;
 let inside1, scale1, inside2, scale2;
-// Tundra palette: blue leads, green close behind, so ribbons read as lichen and glacier
-let rcolorScale = Math.floor(Math.random() * 6) + 4;
-let gcolorScale = Math.floor(Math.random() * 8) + 12;
-let bcolorScale = Math.floor(Math.random() * 8) + 16;
+// Olive palette: red just under green, blue low, so ribbons read as olive and sage
+let rcolorScale = Math.floor(Math.random() * 3) + 10;
+let gcolorScale = Math.floor(Math.random() * 3) + 12;
+let bcolorScale = Math.floor(Math.random() * 3) + 8;
 let r, g, b;
 let speed = 0.25;
 let lineCount = 20;
@@ -97,9 +97,9 @@ function keyPressed() {
 	
 	// R: randomize colors
 	if (key === 'r' || key === 'R') {
-		rcolorScale = Math.floor(Math.random() * 6) + 4;
-		gcolorScale = Math.floor(Math.random() * 8) + 12;
-		bcolorScale = Math.floor(Math.random() * 8) + 16;
+		rcolorScale = Math.floor(Math.random() * 3) + 10;
+		gcolorScale = Math.floor(Math.random() * 3) + 12;
+		bcolorScale = Math.floor(Math.random() * 3) + 8;
 		r = rcolorScale;
 		g = gcolorScale;
 		b = bcolorScale;

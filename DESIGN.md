@@ -1,14 +1,14 @@
 # Frost & Forest
 
-The site's design language: a cool, muted arctic tundra (snow-dusted spruce, lichen, slate) seen
+The site's design language: a muted arctic tundra (snow-dusted spruce) washed in olive drab, khaki and sage seen
 through panes of frosted glass.
 
 ## Backdrop
 - `body::before` paints `--forest-image` (`navigation/assets/tundra.jpg`) with a slow
   "breathing" zoom and cursor parallax.
-- `body::after` lays a cold slate wash over the bright snow (needed for white-text contrast), a
+- `body::after` lays an olive-grey wash over the bright snow (needed for white-text contrast), a
   vignette, and an optional `--tint`. Game pages darken it further; WSDM cycles it.
-- Keep backdrops cool and desaturated. No warm or saturated green imagery.
+- Keep backdrops muted. Use olive tones, never saturated greens.
 - `scripts/forest.js` adds drifting snow motes, the parallax, and the glass glint. Include it on every page.
 - Photo: Unsplash `photo-1491002052546-bf38f186af56` (Unsplash License).
 
@@ -24,12 +24,12 @@ through panes of frosted glass.
 | Token | Use |
 | --- | --- |
 | `--forest-deep` `#0b151b` / `--forest-night` `#13222b` | fallbacks, canvas floors |
-| `--moss` `#b4dcd4` (lichen) | accents, dividers, hover halos |
-| `--canopy` `#2e4f52` (spruce shadow) | dark accent |
+| `--moss` `#c9cba3` (pale olive) | accents, dividers, hover halos |
+| `--canopy` `#4b4e30` (olive drab) | dark accent |
 | `--ice` `#e6f7ff` | frost highlights, game projectiles |
 | `--text-soft` / `--text-muted` | body copy on glass |
 
-Canvas sketches follow the same palette: slate / polar-night floors, lichen and glacier strokes, ice-blue highlights.
+Canvas sketches follow the same palette: olive-dusk floors, olive/khaki/sage strokes, ice-white highlights.
 
 ## Type
 - Display: **Manrope** 200–500 (`--font-display`), sans serif only, for titles and names. No serif faces.

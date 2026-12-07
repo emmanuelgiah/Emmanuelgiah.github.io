@@ -5,7 +5,7 @@
    =================================== */
 
 body.game-page {
-    --tint: rgba(10, 20, 28, 0.35);
+    --tint: rgba(22, 23, 15, 0.4);
     height: 100vh;
     padding: 5rem 3rem 3rem;
 }
@@ -27,7 +27,7 @@ body.game-page {
         0 0 0 10px rgba(255, 255, 255, 0.08),
         0 0 0 11px rgba(255, 255, 255, 0.22),
         var(--frost-shadow),
-        0 0 80px -10px rgba(180, 220, 212, 0.25);
+        0 0 80px -10px rgba(201, 203, 163, 0.25);
     animation: frost-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 

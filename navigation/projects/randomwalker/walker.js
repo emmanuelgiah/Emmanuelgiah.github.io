@@ -102,7 +102,7 @@ class Walker {
 	draw() {
 		// Draw death path if dead
 		if (!this.alive && this.deathPath.length > 1) {
-			stroke(this.hue, 255, 255, this.alpha * 0.5);
+			stroke(this.hue, 120, 215, this.alpha * 0.5);
 			strokeWeight(2);
 			noFill();
 			beginShape();
@@ -119,18 +119,18 @@ class Walker {
 			const alpha = map(i, 0, this.trail.length, 50, 200) * (this.alpha / 255);
 			const weight = map(i, 0, this.trail.length, 1, 3);
 			
-			stroke(this.hue, 200, 255, alpha);
+			stroke(this.hue, 100, 225, alpha);
 			strokeWeight(weight);
 			line(this.trail[i].x, this.trail[i].y, this.trail[i + 1].x, this.trail[i + 1].y);
 		}
 		
 		// Draw walker
 		noStroke();
-		fill(this.hue, 255, 255, this.alpha * 0.8);
+		fill(this.hue, 120, 215, this.alpha * 0.8);
 		ellipse(this.x, this.y, this.size, this.size);
 		
 		// Glow effect
-		fill(this.hue, 255, 255, this.alpha * 0.2);
+		fill(this.hue, 120, 215, this.alpha * 0.2);
 		ellipse(this.x, this.y, this.size * 2, this.size * 2);
 	}
 	
@@ -161,7 +161,7 @@ class Particle {
 	
 	draw() {
 		noStroke();
-		fill(this.hue, 200, 255, this.alpha);
+		fill(this.hue, 100, 225, this.alpha);
 		ellipse(this.x, this.y, this.size, this.size);
 	}
 	
@@ -184,15 +184,15 @@ function setup() {
 	cnv.parent('game-container');
 	colorMode(HSB, 360, 255, 255, 255);
 	
-	// Start with one walker - lichen/glacier hues
-	walkers.push(new Walker(width / 2, height / 2, random(165, 200)));
+	// Start with one walker - olive hues
+	walkers.push(new Walker(width / 2, height / 2, random(55, 80)));
 	
 	updateWalkerCount(walkers.length);
 }
 
 function draw() {
-	// Trailing effect - polar night
-	fill(205, 140, 26, 30);
+	// Trailing effect - olive dusk
+	fill(60, 90, 26, 30);
 	noStroke();
 	rect(0, 0, width, height);
 	
@@ -238,8 +238,8 @@ function draw() {
 }
 
 function mousePressed() {
-	// Spawn walker at mouse position - lichen to glacier hues
-	const newHue = (160 + (hueOffset % 60)) % 360;
+	// Spawn walker at mouse position - olive to sage hues
+	const newHue = (50 + (hueOffset % 40)) % 360;
 	walkers.push(new Walker(mouseX, mouseY, newHue));
 }
 
@@ -265,7 +265,7 @@ function toggleWrap() {
 }
 
 function addWalker() {
-	const newHue = (160 + (hueOffset % 60)) % 360;
+	const newHue = (50 + (hueOffset % 40)) % 360;
 	walkers.push(new Walker(random(width), random(height), newHue));
 }
 
@@ -276,9 +276,9 @@ function resetAll() {
 	totalDistance = 0;
 	hueOffset = 0;
 	
-	background(205, 140, 26);
+	background(60, 90, 26);
 	
-	walkers.push(new Walker(width / 2, height / 2, random(165, 200)));
+	walkers.push(new Walker(width / 2, height / 2, random(55, 80)));
 	updateSteps(0);
 	updateDistance(0);
 }

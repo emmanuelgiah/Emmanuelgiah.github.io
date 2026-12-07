@@ -13,10 +13,10 @@ let ballVelY = BALL_SPEED;
 let userScore = 0;
 let aiScore = 0;
 
-// Tundra slate to polar night, lichen accents and an ice-blue ball
-const gradientStart = { r: 16, g: 30, b: 38 };
-const gradientEnd = { r: 10, g: 20, b: 30 };
-const accentColor = { r: 180, g: 220, b: 212 };
+// Olive drab to dusk, pale-olive accents and an ice-white ball
+const gradientStart = { r: 34, g: 35, b: 24 };
+const gradientEnd = { r: 18, g: 19, b: 14 };
+const accentColor = { r: 201, g: 203, b: 163 };
 const glowColor = { r: 200, g: 240, b: 255 };
 
 function setup() {

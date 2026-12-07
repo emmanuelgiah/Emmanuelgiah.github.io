@@ -1,8 +1,8 @@
 let particles;
-// Polar-night palette: slate blue, never brighter than dusk
-let rcolorScale = Math.floor(Math.random() * 8) + 10;
-let gcolorScale = Math.floor(Math.random() * 10) + 20;
-let bcolorScale = Math.floor(Math.random() * 12) + 28;
+// Olive-dusk palette: red and green close together, blue held low
+let rcolorScale = Math.floor(Math.random() * 8) + 22;
+let gcolorScale = Math.floor(Math.random() * 8) + 24;
+let bcolorScale = Math.floor(Math.random() * 6) + 12;
 
 let r;
 let g;
@@ -100,9 +100,9 @@ function keyPressed() {
 	
 	// R: randomize colors
 	if (key === 'r' || key === 'R') {
-		rcolorScale = Math.floor(Math.random() * 8) + 10;
-		gcolorScale = Math.floor(Math.random() * 10) + 20;
-		bcolorScale = Math.floor(Math.random() * 12) + 28;
+		rcolorScale = Math.floor(Math.random() * 8) + 22;
+		gcolorScale = Math.floor(Math.random() * 8) + 24;
+		bcolorScale = Math.floor(Math.random() * 6) + 12;
 		r = rcolorScale;
 		g = gcolorScale;
 		b = bcolorScale;

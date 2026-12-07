@@ -33,7 +33,7 @@ function setup() {
 
 function draw() {
 	// Trailing effect - semi-transparent background
-	fill(12, 22, 30, 80);
+	fill(24, 25, 17, 80);
 	noStroke();
 	rect(0, 0, width, height);
 	

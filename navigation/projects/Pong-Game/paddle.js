@@ -45,10 +45,10 @@ class Paddle {
 	draw() {
 		// Subtle glow effect
 		noStroke();
-		fill(180, 220, 212, 15);
+		fill(201, 203, 163, 15);
 		rect(this.x - 3, this.y - 3, this.width + 6, this.height + 6, 4);
 		
-		fill(180, 220, 212, 30);
+		fill(201, 203, 163, 30);
 		rect(this.x - 1, this.y - 1, this.width + 2, this.height + 2, 3);
 		
 		// Paddle
