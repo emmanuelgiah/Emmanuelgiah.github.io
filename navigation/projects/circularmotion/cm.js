@@ -67,6 +67,21 @@ function windowResized() {
 	resizeCanvas(windowWidth, windowHeight);
 }
 
+// Idle particles circle the canvas center until the cursor shows up,
+// then go find it and lock into orbit around it
+function mouseMoved() {
+	for (let i = 0; i < particles.length; i++) {
+		const p = particles[i];
+		if (!p.orbitLock && !p.exploding) {
+			p.searching = true;
+		}
+	}
+}
+
+function touchMoved() {
+	mouseMoved();
+}
+
 function mouseWheel(event) {
 	// Zoom in/out orbit distance
 	for (let i = 0; i < particles.length; i++) {
