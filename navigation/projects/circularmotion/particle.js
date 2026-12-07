@@ -74,9 +74,10 @@ function particle(x, y, radius) {
 	}
 	this.draw = function() {
 		// Frost: grey tinted toward glacier blue
-		stroke('rgba(' + Math.floor(this.gr * 0.82) + ', ' + 
-			Math.floor(this.gr * 0.95) + ', ' + (this.gr + 30) + ', 1)');
-		strokeWeight(this.r);
-		line(this.x, this.y, this.x, this.y)
+		// Chrome no longer paints zero-length lines, so draw a filled dot
+		const shade = Math.min(this.gr, 225);
+		noStroke();
+		fill(Math.floor(shade * 0.82), Math.floor(shade * 0.95), shade + 30);
+		ellipse(this.x, this.y, this.r, this.r);
 	}
 }
