@@ -12,8 +12,8 @@ class Enemy {
 	}
 
 	draw() {
-		fill(28, 74, 48);
-		stroke(168, 230, 161);
+		fill(40, 64, 74);
+		stroke(180, 220, 212);
 		strokeWeight(3);
 		rect(this.x, this.y, this.s, this.s);
 	}

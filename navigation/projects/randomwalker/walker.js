@@ -184,15 +184,15 @@ function setup() {
 	cnv.parent('game-container');
 	colorMode(HSB, 360, 255, 255, 255);
 	
-	// Start with one walker - fern/moss hues
-	walkers.push(new Walker(width / 2, height / 2, random(95, 140)));
+	// Start with one walker - lichen/glacier hues
+	walkers.push(new Walker(width / 2, height / 2, random(165, 200)));
 	
 	updateWalkerCount(walkers.length);
 }
 
 function draw() {
-	// Trailing effect - deep forest floor
-	fill(150, 190, 22, 30);
+	// Trailing effect - polar night
+	fill(205, 140, 26, 30);
 	noStroke();
 	rect(0, 0, width, height);
 	
@@ -238,8 +238,8 @@ function draw() {
 }
 
 function mousePressed() {
-	// Spawn walker at mouse position - fern to glacier hues
-	const newHue = (95 + (hueOffset % 90)) % 360;
+	// Spawn walker at mouse position - lichen to glacier hues
+	const newHue = (160 + (hueOffset % 60)) % 360;
 	walkers.push(new Walker(mouseX, mouseY, newHue));
 }
 
@@ -265,7 +265,7 @@ function toggleWrap() {
 }
 
 function addWalker() {
-	const newHue = (95 + (hueOffset % 90)) % 360;
+	const newHue = (160 + (hueOffset % 60)) % 360;
 	walkers.push(new Walker(random(width), random(height), newHue));
 }
 
@@ -276,9 +276,9 @@ function resetAll() {
 	totalDistance = 0;
 	hueOffset = 0;
 	
-	background(150, 190, 22);
+	background(205, 140, 26);
 	
-	walkers.push(new Walker(width / 2, height / 2, random(95, 140)));
+	walkers.push(new Walker(width / 2, height / 2, random(165, 200)));
 	updateSteps(0);
 	updateDistance(0);
 }

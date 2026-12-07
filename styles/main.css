@@ -1,20 +1,19 @@
 /* ===================================
    FROST & FOREST — DESIGN SYSTEM
-   A living forest backdrop seen through
+   A muted arctic tundra seen through
    panes of frosted glass.
-   Photo: Lukasz Szmigiel / Unsplash (forest.jpg)
-          Sebastian Unrau / Unsplash (forest-mist.jpg)
+   Photo: Unsplash, photo-1491002052546 (tundra.jpg)
    =================================== */
 
 :root {
-    /* Forest */
-    --forest-image: url(../navigation/assets/forest.jpg);
-    --forest-deep: #07160f;
-    --forest-night: #0c2418;
-    --moss: #a8e6a1;
-    --fern: #5fbf7a;
-    --canopy: #2f6b46;
-    --sunlight: #f6e7b0;
+    /* Tundra: snow-dusted spruce, lichen and slate */
+    --forest-image: url(../navigation/assets/tundra.jpg);
+    --forest-deep: #0b151b;
+    --forest-night: #13222b;
+    --moss: #b4dcd4;        /* lichen */
+    --fern: #7fa9a3;        /* sage */
+    --canopy: #2e4f52;      /* spruce shadow */
+    --slate: rgba(22, 38, 48, 1);
 
     /* Frost */
     --ice: #e6f7ff;
@@ -23,18 +22,18 @@
     --frost-edge: rgba(255, 255, 255, 0.38);
     --frost-blur: 22px;
     --frost-radius: 28px;
-    --frost-shadow: 0 40px 90px -30px rgba(3, 18, 10, 0.75);
+    --frost-shadow: 0 40px 90px -30px rgba(8, 18, 26, 0.7);
 
     /* Text */
     --text-white: rgba(255, 255, 255, 1);
-    --text-soft: rgba(240, 255, 245, 0.82);
-    --text-muted: rgba(230, 250, 238, 0.6);
-    --text-shadow: 0 1px 18px rgba(4, 24, 14, 0.55);
+    --text-soft: rgba(236, 246, 250, 0.86);
+    --text-muted: rgba(226, 240, 246, 0.66);
+    --text-shadow: 0 1px 18px rgba(10, 22, 30, 0.6);
 
     /* Motion & type */
     --transition-smooth: 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
     --font-primary: 'Heebo', sans-serif;
-    --font-display: 'Fraunces', 'Heebo', serif;
+    --font-display: 'Manrope', 'Heebo', sans-serif;
 
     /* Set by forest.js / page scripts */
     --px: 0;
@@ -81,7 +80,7 @@ body::before {
     will-change: transform;
 }
 
-/* Vignette, sun haze and an optional page tint */
+/* Cold slate wash (the photo is bright snow), vignette and an optional page tint */
 body::after {
     content: '';
     position: fixed;
@@ -89,9 +88,9 @@ body::after {
     z-index: -2;
     pointer-events: none;
     background:
-        radial-gradient(120% 80% at 70% -10%, rgba(246, 231, 176, 0.22), transparent 55%),
-        radial-gradient(140% 110% at 50% 40%, transparent 45%, rgba(3, 14, 8, 0.72) 100%),
-        linear-gradient(180deg, rgba(6, 22, 14, 0.15), rgba(6, 22, 14, 0.45)),
+        radial-gradient(120% 80% at 50% -10%, rgba(230, 242, 250, 0.12), transparent 55%),
+        radial-gradient(140% 110% at 50% 40%, transparent 40%, rgba(10, 20, 28, 0.7) 100%),
+        linear-gradient(180deg, rgba(28, 46, 58, 0.42), rgba(16, 28, 36, 0.6)),
         var(--tint);
     transition: background-color 4s ease-in-out;
 }
@@ -117,7 +116,8 @@ body::after {
     width: var(--s);
     height: var(--s);
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 250, 210, 0.95), rgba(200, 255, 190, 0.35) 45%, transparent 70%);
+    /* Drifting snow / ice crystals */
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(210, 236, 248, 0.4) 45%, transparent 70%);
     filter: blur(0.4px);
     opacity: 0;
     animation:
@@ -145,7 +145,7 @@ body::after {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: linear-gradient(135deg, var(--frost-fill-strong), rgba(255, 255, 255, 0.05) 60%, rgba(230, 247, 255, 0.1));
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(30, 50, 62, 0.22) 60%, rgba(210, 232, 244, 0.1));
     -webkit-backdrop-filter: blur(var(--frost-blur)) saturate(150%) brightness(1.05);
     backdrop-filter: blur(var(--frost-blur)) saturate(150%) brightness(1.05);
     border: 1px solid var(--frost-edge);
@@ -188,7 +188,7 @@ body::after {
 .frost-thin {
     --frost-blur: 14px;
     --frost-radius: 999px;
-    --frost-shadow: 0 10px 30px -12px rgba(3, 18, 10, 0.6);
+    --frost-shadow: 0 10px 30px -12px rgba(8, 18, 26, 0.6);
 }
 
 /* ===================================
@@ -232,9 +232,8 @@ body::after {
 
 .hero-title {
     font-family: var(--font-display);
-    font-weight: 300;
-    font-optical-sizing: auto;
-    letter-spacing: 0.02em;
+    font-weight: 200;
+    letter-spacing: -0.01em;
     line-height: 1.05;
 }
 
@@ -300,7 +299,7 @@ body::after {
     background: rgba(240, 252, 245, 0.85);
     border-color: rgba(255, 255, 255, 0.9);
     text-shadow: none;
-    box-shadow: 0 0 0 4px rgba(168, 230, 161, 0.25), 0 10px 30px -8px rgba(168, 230, 161, 0.7);
+    box-shadow: 0 0 0 4px rgba(180, 220, 212, 0.25), 0 10px 30px -8px rgba(180, 220, 212, 0.7);
     transform: translateY(-2px);
     outline: none;
 }
@@ -344,7 +343,7 @@ body::after {
     text-transform: uppercase;
     text-decoration: none;
     white-space: nowrap;
-    box-shadow: 0 10px 30px -12px rgba(3, 18, 10, 0.6);
+    box-shadow: 0 10px 30px -12px rgba(8, 18, 26, 0.6);
     transition: var(--transition-smooth);
 }
 
@@ -381,7 +380,7 @@ body::after {
     color: var(--text-white);
     text-decoration: none;
     /* A shade darker than the parent pane so light text holds its contrast */
-    background: linear-gradient(150deg, rgba(255, 255, 255, 0.16), rgba(6, 30, 18, 0.28));
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.14), rgba(18, 34, 44, 0.32));
     transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-smooth);
     /* backwards, not both: a held end-state would pin transform and block the hover lift */
     animation: frost-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
@@ -392,7 +391,7 @@ body::after {
 .tile:focus-visible {
     transform: translateY(-6px) rotate(-0.4deg);
     border-color: rgba(255, 255, 255, 0.75);
-    box-shadow: var(--frost-shadow), 0 0 0 4px rgba(168, 230, 161, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    box-shadow: var(--frost-shadow), 0 0 0 4px rgba(180, 220, 212, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.7);
     outline: none;
 }
 
@@ -400,7 +399,7 @@ body::after {
     font-size: 0.7rem;
     font-weight: 400;
     letter-spacing: 0.3em;
-    color: #d4f7cf;
+    color: #d6eef0;
 }
 
 .tile-name {
@@ -458,9 +457,10 @@ body::after {
 
 .eyebrow {
     font-size: 0.75rem;
+    font-weight: 500;
     letter-spacing: 0.4em;
     text-transform: uppercase;
-    color: var(--moss);
+    color: #dff1f2;
 }
 
 .section-title {
@@ -511,7 +511,7 @@ body::after {
     max-width: 100%;
     height: auto;
     border-radius: 16px;
-    box-shadow: 0 20px 50px -20px rgba(3, 18, 10, 0.7);
+    box-shadow: 0 20px 50px -20px rgba(8, 18, 26, 0.7);
 }
 
 /* ===================================
@@ -521,7 +521,7 @@ body::after {
 .modal {
     position: fixed;
     inset: 0;
-    background: rgba(4, 16, 10, 0.45);
+    background: rgba(10, 20, 28, 0.45);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
     display: flex;
@@ -542,7 +542,7 @@ body::after {
     color: var(--text-white);
     font-family: var(--font-primary);
     text-shadow: var(--text-shadow);
-    background: linear-gradient(135deg, var(--frost-fill-strong), rgba(255, 255, 255, 0.06) 60%, rgba(230, 247, 255, 0.12));
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(30, 50, 62, 0.3) 60%, rgba(210, 232, 244, 0.1));
     -webkit-backdrop-filter: blur(var(--frost-blur)) saturate(150%);
     backdrop-filter: blur(var(--frost-blur)) saturate(150%);
     border: 1px solid var(--frost-edge);
@@ -593,7 +593,7 @@ body::after {
     background: rgba(240, 252, 245, 0.88);
     color: var(--forest-deep);
     text-shadow: none;
-    box-shadow: 0 0 0 4px rgba(168, 230, 161, 0.25), 0 10px 30px -8px rgba(168, 230, 161, 0.7);
+    box-shadow: 0 0 0 4px rgba(180, 220, 212, 0.25), 0 10px 30px -8px rgba(180, 220, 212, 0.7);
 }
 
 .hidden {

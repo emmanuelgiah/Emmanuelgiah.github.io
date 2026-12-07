@@ -1,14 +1,16 @@
 # Frost & Forest
 
-The site's design language: a living forest seen through panes of frosted glass.
+The site's design language: a cool, muted arctic tundra (snow-dusted spruce, lichen, slate) seen
+through panes of frosted glass.
 
 ## Backdrop
-- `body::before` paints `--forest-image` (default `navigation/assets/forest.jpg`) with a slow
-  "breathing" zoom and cursor parallax. Game and simulation pages (`body.game-page`) swap in the
-  darker `forest-mist.jpg` so canvases read clearly.
-- `body::after` adds sun haze, a vignette, and an optional `--tint` (WSDM cycles it).
-- `scripts/forest.js` adds drifting light motes, the parallax, and the glass glint. Include it on every page.
-- Photos: Lukasz Szmigiel and Sebastian Unrau on Unsplash (Unsplash License).
+- `body::before` paints `--forest-image` (`navigation/assets/tundra.jpg`) with a slow
+  "breathing" zoom and cursor parallax.
+- `body::after` lays a cold slate wash over the bright snow (needed for white-text contrast), a
+  vignette, and an optional `--tint`. Game pages darken it further; WSDM cycles it.
+- Keep backdrops cool and desaturated. No warm or saturated green imagery.
+- `scripts/forest.js` adds drifting snow motes, the parallax, and the glass glint. Include it on every page.
+- Photo: Unsplash `photo-1491002052546-bf38f186af56` (Unsplash License).
 
 ## Glass
 - `.frost`: the frosted card (blur, grain, icy corners, cursor-following glint). Use it for any
@@ -21,15 +23,15 @@ The site's design language: a living forest seen through panes of frosted glass.
 ## Palette (`styles/main.css` `:root`)
 | Token | Use |
 | --- | --- |
-| `--forest-deep` `#07160f` / `--forest-night` | fallbacks, canvas floors |
-| `--moss` `#a8e6a1` | accents, eyebrows, hover halos |
-| `--canopy` `#2f6b46` | dark accent |
+| `--forest-deep` `#0b151b` / `--forest-night` `#13222b` | fallbacks, canvas floors |
+| `--moss` `#b4dcd4` (lichen) | accents, dividers, hover halos |
+| `--canopy` `#2e4f52` (spruce shadow) | dark accent |
 | `--ice` `#e6f7ff` | frost highlights, game projectiles |
 | `--text-soft` / `--text-muted` | body copy on glass |
 
-Canvas sketches follow the same palette: dark green floors, moss and fern strokes, ice-blue highlights.
+Canvas sketches follow the same palette: slate / polar-night floors, lichen and glacier strokes, ice-blue highlights.
 
 ## Type
-- Display: **Fraunces** 300 (`--font-display`) for titles and names.
+- Display: **Manrope** 200–500 (`--font-display`), sans serif only, for titles and names. No serif faces.
 - UI and body: **Heebo** 300/400, with wide-tracked uppercase for labels.
 - Divider: `<div class="divider">❄</div>` between a title and its subtitle.

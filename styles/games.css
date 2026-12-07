@@ -1,11 +1,11 @@
 /* ===================================
    GAME & SIMULATION SHELL
-   Misty forest backdrop, canvases set
+   Darkened tundra backdrop, canvases set
    behind a pane of frosted glass.
    =================================== */
 
 body.game-page {
-    --forest-image: url(../navigation/assets/forest-mist.jpg);
+    --tint: rgba(10, 20, 28, 0.35);
     height: 100vh;
     padding: 5rem 3rem 3rem;
 }
@@ -27,7 +27,7 @@ body.game-page {
         0 0 0 10px rgba(255, 255, 255, 0.08),
         0 0 0 11px rgba(255, 255, 255, 0.22),
         var(--frost-shadow),
-        0 0 80px -10px rgba(168, 230, 161, 0.25);
+        0 0 80px -10px rgba(180, 220, 212, 0.25);
     animation: frost-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
@@ -91,7 +91,7 @@ canvas {
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--text-soft);
-    box-shadow: 0 10px 30px -12px rgba(3, 18, 10, 0.6);
+    box-shadow: 0 10px 30px -12px rgba(8, 18, 26, 0.6);
 }
 
 .game-ui-value {

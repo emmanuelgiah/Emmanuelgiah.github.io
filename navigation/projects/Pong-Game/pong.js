@@ -13,10 +13,10 @@ let ballVelY = BALL_SPEED;
 let userScore = 0;
 let aiScore = 0;
 
-// Forest floor to glacial night, moss accents and an ice-blue ball
-const gradientStart = { r: 10, g: 34, b: 24 };
-const gradientEnd = { r: 8, g: 24, b: 34 };
-const accentColor = { r: 168, g: 230, b: 161 };
+// Tundra slate to polar night, lichen accents and an ice-blue ball
+const gradientStart = { r: 16, g: 30, b: 38 };
+const gradientEnd = { r: 10, g: 20, b: 30 };
+const accentColor = { r: 180, g: 220, b: 212 };
 const glowColor = { r: 200, g: 240, b: 255 };
 
 function setup() {

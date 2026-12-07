@@ -10,8 +10,8 @@ let isFirstLoad = true; // No longer needed but keeping for potential future use
 // Initialize app
 async function init() {
 	try {
-		// Start with a cool morning-fog tint over the forest
-		setBackgroundColor(20, 60, 70);
+		// Start with a cool polar-fog tint over the tundra
+		setBackgroundColor(30, 55, 72);
 		
 		await fetchQuotes();
 		displayRandomQuote();
@@ -29,11 +29,11 @@ async function init() {
 	}
 }
 
-// Generate a muted forest-light tint: dawn amber, canopy green, glacier teal
+// Generate a muted arctic tint: slate, lichen, glacier blue, faint aurora violet
 function generateMutedColor() {
-	const r = Math.floor(Math.random() * 60) + 10;  // 10-70
-	const g = Math.floor(Math.random() * 50) + 40;  // 40-90
-	const b = Math.floor(Math.random() * 60) + 20;  // 20-80
+	const r = Math.floor(Math.random() * 40) + 20;  // 20-60
+	const g = Math.floor(Math.random() * 40) + 40;  // 40-80
+	const b = Math.floor(Math.random() * 40) + 60;  // 60-100
 	return { r, g, b };
 }
 
