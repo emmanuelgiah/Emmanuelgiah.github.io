@@ -1,49 +1,96 @@
-/* EyeType pages. Uses the site's palette and Heebo font, but scrolls
-   (the portfolio's main.css locks the viewport, so it is not included). */
+/* EyeType pages: layered on the site's Frost & Forest theme (styles/main.css).
+   Only EyeType-specific layout lives here; colors and type come from the theme. */
 
-:root {
-    --gradient-start: rgb(95, 25, 10);
-    --gradient-end: rgb(10, 50, 75);
-    --text: rgba(255, 255, 255, 0.92);
-    --text-muted: rgba(255, 255, 255, 0.62);
-    --rule: rgba(255, 255, 255, 0.16);
-    --accent: #e51d2a;
+.eyetype-card {
+    padding: 0 clamp(1.25rem, 5vw, 3.5rem) 2.5rem;
+    color: var(--text-white);
+    text-shadow: var(--text-shadow);
+    animation: frost-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-* { box-sizing: border-box; }
+.eyetype-card .hero-nav { padding-left: 0; padding-right: 0; }
+.eyetype-card a { color: var(--text-white); text-underline-offset: 3px; }
+.eyetype-card .pill { text-decoration: none; }
+.eyetype-card .pill[aria-current="page"] { background: var(--frost-fill-strong); }
 
-html, body { margin: 0; padding: 0; }
-
-body {
-    min-height: 100vh;
-    background: linear-gradient(to bottom right, var(--gradient-start), var(--gradient-end)) fixed;
-    color: var(--text);
-    font-family: 'Heebo', -apple-system, BlinkMacSystemFont, sans-serif;
+.hero { text-align: center; padding: 1.5rem 0 2.5rem; }
+.hero-art > img {
+    width: 120px;
+    height: 120px;
+    border-radius: 27px;
+    background: #fff;
+    display: block;
+    margin: 0 auto;
+    box-shadow: var(--frost-shadow);
+}
+.hero h1 {
+    font-family: var(--font-display);
+    font-weight: 200;
+    font-size: clamp(2.8rem, 8vw, 4.6rem);
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    margin: 1.25rem 0 0.5rem;
+}
+.hero .tagline {
     font-weight: 300;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
+    font-size: clamp(0.8rem, 1.6vw, 1rem);
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin: 0;
+}
+.hero .status {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.45rem 1.1rem;
+    border: 1px solid var(--frost-edge);
+    border-radius: 999px;
+    background: var(--frost-fill);
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
 }
 
-a { color: var(--text); text-underline-offset: 3px; }
-a:hover { color: #fff; }
-
-.wrap { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
-
-.top {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    font-size: 0.9rem;
-    letter-spacing: 0.12em;
+.eyetype-card section {
+    border-top: 1px solid var(--frost-edge);
+    padding: 2rem 0 0.5rem;
 }
-.top a { text-decoration: none; opacity: 0.7; }
-.top a:hover { opacity: 1; }
-.top nav a { margin-left: 1.25rem; }
+.eyetype-card .eyebrow { margin: 0 0 0.6rem; }
+.eyetype-card h2 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+    line-height: 1.15;
+    margin: 0 0 0.9rem;
+}
+.eyetype-card h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.1rem;
+    margin: 1.5rem 0 0.35rem;
+}
+.eyetype-card p,
+.eyetype-card li { color: var(--text-soft); line-height: 1.8; }
+.eyetype-card strong { color: var(--text-white); font-weight: 500; }
+.eyetype-card ul { padding-left: 1.2rem; list-style: disc; }
+.eyetype-card li { margin: 0.35rem 0; }
+.eyetype-card li::marker { color: var(--moss); }
+.note { font-size: 0.9rem; color: var(--text-muted); }
 
-.hero { text-align: center; padding: 3.5rem 0 2.5rem; }
-.hero-art { position: relative; display: inline-block; }
-.hero-art > img { width: 112px; height: 112px; border-radius: 24px; background: #fff; display: block; }
-.meet { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.eyetype-card footer {
+    border-top: 1px solid var(--frost-edge);
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+.eyetype-card footer a { margin-right: 1.25rem; text-decoration: none; }
+.eyetype-card footer a:hover { color: var(--moss); }
+
+/* Pip, animated like the in-app cursor: bob, blink, look around, sway. */
+.meet { display: flex; align-items: center; gap: 1rem; margin-top: 1.75rem; }
 .meet h3 { margin: 0 0 0.25rem; }
 .meet .note { margin: 0; }
 .pip {
@@ -52,15 +99,13 @@ a:hover { color: #fff; }
     height: 88px;
     background: #ebf7fc;
     border-radius: 50%;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 10px 30px -12px rgba(8, 18, 26, 0.6);
 }
-
-/* Pip bobs, blinks, looks around and sways its sprout, like the in-app cursor. */
 .pip-bob { animation: pip-bob 2.6s ease-in-out infinite; }
 .pip-eyes { animation: pip-blink 4.2s infinite; transform-box: view-box; transform-origin: 60px 67px; }
 .pip-look { animation: pip-look 6s ease-in-out infinite; }
 .pip-sprout { animation: pip-sway 3s ease-in-out infinite; transform-box: view-box; transform-origin: 60px 40px; }
-@keyframes pip-bob { 50% { transform: translateY(-4px); } }
+@keyframes pip-bob { 50% { transform: translateY(-3px); } }
 @keyframes pip-blink { 0%, 93%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
 @keyframes pip-look {
     0%, 100% { transform: translate(0, 0); }
@@ -68,72 +113,58 @@ a:hover { color: #fff; }
     50% { transform: translate(-3px, 1px); }
     75% { transform: translate(0, -2px); }
 }
-@keyframes pip-sway { 50% { transform: rotate(8deg); } }
+@keyframes pip-sway { 50% { transform: rotate(6deg); } }
 
+/* Cursor gallery: each card moves the way that cursor feels. */
 .cursors {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 0.75rem;
-    margin: 1rem 0 0.5rem;
+    gap: 0.9rem;
+    margin: 1.25rem 0 0.5rem;
 }
 .cursors figure { margin: 0; text-align: center; }
 .cursors img {
     width: 100%;
-    max-width: 96px;
+    max-width: 104px;
     aspect-ratio: 1;
     background: #ebf7fc;
-    border-radius: 18px;
-    animation: pip-bob 2.6s ease-in-out infinite;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px -14px rgba(8, 18, 26, 0.7);
+    animation: feel-bob 2.6s ease-in-out infinite;
 }
-.cursors figure:nth-child(3n + 2) img { animation-delay: -0.9s; }
-.cursors figure:nth-child(3n) img { animation-delay: -1.7s; }
-.cursors figcaption { font-size: 0.85rem; font-weight: 400; margin-top: 0.2rem; }
-@media (max-width: 480px) { .cursors { grid-template-columns: repeat(3, 1fr); } }
-
-@media (prefers-reduced-motion: reduce) {
-    .pip-bob, .pip-eyes, .pip-look, .pip-sprout, .cursors img { animation: none; }
+.cursors figcaption {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    margin-top: 0.4rem;
 }
-.hero h1 {
-    font-weight: 100;
-    font-size: clamp(2.6rem, 8vw, 4.2rem);
-    letter-spacing: 0.06em;
-    margin: 1.25rem 0 0.25rem;
-}
-.hero .tagline { font-style: italic; font-size: 1.25rem; color: var(--text-muted); margin: 0; }
-.hero .status {
-    display: inline-block;
-    margin-top: 1.5rem;
-    padding: 0.35rem 0.9rem;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    font-size: 0.85rem;
-    letter-spacing: 0.08em;
-}
-
-section { border-top: 1px solid var(--rule); padding: 2rem 0 0.5rem; }
-
-.label {
-    font-size: 0.78rem;
-    font-weight: 400;
-    letter-spacing: 0.24em;
+.cursors figcaption small {
+    display: block;
+    font-family: var(--font-primary);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 0.4rem;
-}
-
-h2 { font-weight: 200; font-size: 1.7rem; letter-spacing: 0.02em; margin: 0 0 0.75rem; line-height: 1.3; }
-h3 { font-weight: 400; font-size: 1.05rem; margin: 1.5rem 0 0.25rem; }
-
-ul { padding-left: 1.2rem; }
-li { margin: 0.35rem 0; }
-
-.note { font-size: 0.9rem; color: var(--text-muted); }
-
-footer {
-    border-top: 1px solid var(--rule);
-    margin-top: 2.5rem;
-    padding-top: 1.25rem;
-    font-size: 0.85rem;
     color: var(--text-muted);
 }
-footer a { margin-right: 1.25rem; }
+.cursors .steady img  { animation: none; }
+.cursors .float img   { animation: feel-float 4.5s ease-in-out infinite; }
+.cursors .quick img   { animation: feel-hop 1.1s ease-out infinite; }
+.cursors .tremble img { animation: feel-tremble 0.18s linear infinite; }
+.cursors .pulse img   { animation: feel-pulse 1.2s ease-in-out infinite; }
+.cursors .orbit img   { animation: feel-orbit 5.7s ease-in-out infinite; }
+.cursors .reach img   { animation: feel-reach 2.6s ease-in-out infinite; }
+.cursors .squeeze img { animation: feel-squeeze 2.9s ease-in-out infinite; }
+
+@keyframes feel-bob     { 50% { transform: translateY(-3px); } }
+@keyframes feel-float   { 50% { transform: translate(3px, -5px) rotate(3deg); } }
+@keyframes feel-hop     { 0%, 25%, 100% { transform: translateY(0); } 12% { transform: translateY(-7px) scaleY(1.04); } }
+@keyframes feel-tremble { 25% { transform: translate(1px, 0); } 75% { transform: translate(-1px, 1px); } }
+@keyframes feel-pulse   { 0%, 40%, 100% { transform: scale(1); } 20% { transform: scale(1.07); } }
+@keyframes feel-orbit   { 25% { transform: translate(3px, 2px) rotate(6deg); } 75% { transform: translate(-3px, -2px) rotate(-6deg); } }
+@keyframes feel-reach   { 0%, 30%, 100% { transform: scale(1); } 15% { transform: translateY(-4px) scale(0.95, 1.1); } }
+@keyframes feel-squeeze { 50% { transform: scale(1.05, 0.95); } }
+
+@media (max-width: 520px) { .cursors { grid-template-columns: repeat(3, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .pip-bob, .pip-eyes, .pip-look, .pip-sprout, .cursors img { animation: none !important; }
+}

@@ -13,20 +13,28 @@
 	<meta name="twitter:card" content="summary_large_image">
 	<link rel="icon" href="icon.png">
 	<link rel="apple-touch-icon" href="icon.png">
+	<meta name="theme-color" content="#13222b">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@100;200;300;400&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500&family=Heebo:wght@100;200;300;400&display=swap" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="../styles/main.css">
 	<link rel="stylesheet" href="eyetype.css">
 </head>
-<body>
-	<div class="wrap">
-		<header class="top">
-			<a href="/">· Emmanuel Giah ·</a>
-			<nav>
-				<a href="support.html">Support</a>
-				<a href="privacy.html">Privacy</a>
+<body class="page-scroll">
+	<nav class="banner-text">
+		<a href="../navigation/projects.html">&larr;&nbsp;Projects</a>
+	</nav>
+
+	<main class="flex justify-center min-h-screen p-4 pt-20 sm:p-10">
+		<section class="frost eyetype-card w-full max-w-4xl">
+			<nav class="hero-nav" aria-label="EyeType">
+				<div class="pill-nav">
+				<a href="./" class="pill" aria-current="page"><span class="leaf"></span>EyeType</a>
+				<a href="support.html" class="pill"><span class="leaf"></span>Support</a>
+				<a href="privacy.html" class="pill"><span class="leaf"></span>Privacy</a>
+				</div>
 			</nav>
-		</header>
 
 		<div class="hero">
 			<div class="hero-art">
@@ -38,13 +46,13 @@
 		</div>
 
 		<section>
-			<p class="label">The problem</p>
+			<p class="eyebrow">The problem</p>
 			<h2>Looking is natural. Steering with your eyes isn&rsquo;t&nbsp;&mdash; yet.</h2>
 			<p>Interacting by gaze usually means dedicated eye-tracking hardware, so most people never get to try it. When they do, it feels unfamiliar: the cursor drifts, selections fire before you meant them to, and there&rsquo;s little feedback about why.</p>
 		</section>
 
 		<section>
-			<p class="label">The solution</p>
+			<p class="eyebrow">The solution</p>
 			<h2>A word game played with the camera already in your iPhone.</h2>
 			<p>EyeType uses the front TrueDepth camera and Apple&rsquo;s ARKit face tracking to estimate a gaze cursor, entirely on the device.</p>
 			<ul>
@@ -63,7 +71,7 @@
 							<ellipse cx="51" cy="23" rx="8" ry="4.5" fill="#34c759" transform="rotate(-25 51 23)"/>
 							<ellipse cx="69" cy="23" rx="8" ry="4.5" fill="#34c759" transform="rotate(25 69 23)"/>
 						</g>
-						<ellipse cx="60" cy="72" rx="36" ry="36" fill="rgba(31,61,84,0.55)" stroke="rgba(31,61,84,0.95)" stroke-width="3.6"/>
+						<ellipse cx="60" cy="72" rx="36" ry="36" fill="rgba(20,46,66,0.665)" stroke="rgba(20,46,66,0.95)" stroke-width="3.6"/>
 						<g class="pip-eyes">
 							<circle cx="48.5" cy="68" r="7.9" fill="#fff"/>
 							<circle cx="71.5" cy="68" r="7.9" fill="#fff"/>
@@ -76,27 +84,27 @@
 				</svg>
 				<div>
 					<h3>Meet the cursors</h3>
-					<p class="note">Pip leads the cast. Every cursor follows your gaze, blinks when you blink and raises its brows with yours.</p>
+					<p class="note">Pip leads the cast. Each name hints at how that cursor feels, and each one follows your gaze, blinks when you blink and raises its brows with yours.</p>
 				</div>
 			</div>
 			<div class="cursors">
-				<figure><img src="characters/pip.png" alt="Pip, a navy blob with a sprout"><figcaption>Pip</figcaption></figure>
-				<figure><img src="characters/mochi.png" alt="Mochi, a soft blue blob"><figcaption>Mochi</figcaption></figure>
-				<figure><img src="characters/zip.png" alt="Zip, an orange blob with an antenna"><figcaption>Zip</figcaption></figure>
-				<figure><img src="characters/pebble.png" alt="Pebble, a flat slate-blue blob"><figcaption>Pebble</figcaption></figure>
-				<figure><img src="characters/wisp.png" alt="Wisp, a purple blob"><figcaption>Wisp</figcaption></figure>
-				<figure><img src="characters/jitters.png" alt="Jitters, a grey blob with an antenna"><figcaption>Jitters</figcaption></figure>
-				<figure><img src="characters/luna.png" alt="Luna, a violet blob"><figcaption>Luna</figcaption></figure>
-				<figure><img src="characters/blip.png" alt="Blip, a rust-colored blob with pointed ears"><figcaption>Blip</figcaption></figure>
-				<figure><img src="characters/dash.png" alt="Dash, a teal blob with an antenna"><figcaption>Dash</figcaption></figure>
-				<figure><img src="characters/stretch.png" alt="Stretch, a tall blue blob with pointed ears"><figcaption>Stretch</figcaption></figure>
-				<figure><img src="characters/nugget.png" alt="Nugget, a round brown blob with a sprout"><figcaption>Nugget</figcaption></figure>
-				<figure><img src="characters/boing.png" alt="Boing, a pink blob with an antenna"><figcaption>Boing</figcaption></figure>
+				<figure class="bob"><img src="characters/pip.png" alt="Pip, a navy blob with a sprout"><figcaption>Pip<small>balanced</small></figcaption></figure>
+				<figure class="float"><img src="characters/silk.png" alt="Silk, a blue blob"><figcaption>Silk<small>calm · silky</small></figcaption></figure>
+				<figure class="quick"><img src="characters/zip.png" alt="Zip, an orange blob with an antenna"><figcaption>Zip<small>instant</small></figcaption></figure>
+				<figure class="steady"><img src="characters/pebble.png" alt="Pebble, a flat slate-blue blob"><figcaption>Pebble<small>steady</small></figcaption></figure>
+				<figure class="float"><img src="characters/wisp.png" alt="Wisp, a purple blob"><figcaption>Wisp<small>floaty</small></figcaption></figure>
+				<figure class="tremble"><img src="characters/jitters.png" alt="Jitters, a grey blob with an antenna"><figcaption>Jitters<small>raw</small></figcaption></figure>
+				<figure class="orbit"><img src="characters/luna.png" alt="Luna, a violet blob"><figcaption>Luna<small>orbiting</small></figcaption></figure>
+				<figure class="pulse"><img src="characters/blip.png" alt="Blip, a rust-colored blob with pointed ears"><figcaption>Blip<small>pulsing</small></figcaption></figure>
+				<figure class="quick"><img src="characters/dash.png" alt="Dash, a teal blob with an antenna"><figcaption>Dash<small>quick · comet</small></figcaption></figure>
+				<figure class="reach"><img src="characters/stretch.png" alt="Stretch, a tall blue blob with pointed ears"><figcaption>Stretch<small>long reach</small></figcaption></figure>
+				<figure class="squeeze"><img src="characters/snug.png" alt="Snug, a round tan blob with a sprout"><figcaption>Snug<small>short reach</small></figcaption></figure>
+				<figure class="quick"><img src="characters/boing.png" alt="Boing, a pink blob with an antenna"><figcaption>Boing<small>overshoots</small></figcaption></figure>
 			</div>
 		</section>
 
 		<section>
-			<p class="label">The impact</p>
+			<p class="eyebrow">The impact</p>
 			<h2>Gaze interaction anyone with a compatible iPhone can pick up.</h2>
 			<ul>
 				<li><strong>No extra hardware, no account.</strong> Install and play on an iPhone you already own.</li>
@@ -107,7 +115,7 @@
 		</section>
 
 		<section>
-			<p class="label">Requirements</p>
+			<p class="eyebrow">Requirements</p>
 			<p>An iPhone with TrueDepth face tracking (Face ID), running iOS&nbsp;18 or later.</p>
 		</section>
 
@@ -116,6 +124,9 @@
 			<a href="privacy.html">Privacy policy</a>
 			<span>&copy; 2026 Emmanuel Giah</span>
 		</footer>
-	</div>
+		</section>
+	</main>
+
+	<script src="../scripts/forest.js"></script>
 </body>
 </html>

@@ -7,22 +7,31 @@
 	<meta name="description" content="Privacy policy for the EyeType iPhone app.">
 	<title>EyeType · Privacy policy</title>
 	<link rel="icon" href="icon.png">
+	<meta name="theme-color" content="#13222b">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@100;200;300;400&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500&family=Heebo:wght@100;200;300;400&display=swap" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="../styles/main.css">
 	<link rel="stylesheet" href="eyetype.css">
 </head>
-<body>
-	<div class="wrap">
-		<header class="top">
-			<a href="./">· EyeType ·</a>
-			<nav>
-				<a href="support.html">Support</a>
+<body class="page-scroll">
+	<nav class="banner-text">
+		<a href="../navigation/projects.html">&larr;&nbsp;Projects</a>
+	</nav>
+
+	<main class="flex justify-center min-h-screen p-4 pt-20 sm:p-10">
+		<section class="frost eyetype-card w-full max-w-4xl">
+			<nav class="hero-nav" aria-label="EyeType">
+				<div class="pill-nav">
+				<a href="./" class="pill"><span class="leaf"></span>EyeType</a>
+				<a href="support.html" class="pill"><span class="leaf"></span>Support</a>
+				<a href="privacy.html" class="pill" aria-current="page"><span class="leaf"></span>Privacy</a>
+				</div>
 			</nav>
-		</header>
 
 		<section style="border-top: 0; padding-top: 2.5rem;">
-			<p class="label">Privacy policy</p>
+			<p class="eyebrow">Privacy policy</p>
 			<h2>EyeType privacy policy</h2>
 			<p class="note">Effective December 6, 2026</p>
 			<p>EyeType is an experimental gaze-practice game for iPhone, made by Emmanuel Giah. This policy explains what the app handles and where it goes. In short: EyeType does not require an account, contains no advertising or analytics, and does not send your data to the developer or anyone else. Data leaves your iPhone only when you choose to share it.</p>
@@ -65,6 +74,9 @@
 			<a href="support.html">Support</a>
 			<span>&copy; 2026 Emmanuel Giah</span>
 		</footer>
-	</div>
+		</section>
+	</main>
+
+	<script src="../scripts/forest.js"></script>
 </body>
 </html>
